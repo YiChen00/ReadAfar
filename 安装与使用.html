@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReadAfar · Edge 安装与使用</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#171717;background:#fafaf8;font:16px/1.85 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}main{max-width:870px;width:90%;margin:42px auto 85px}header{display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:2px solid #171717}header img{width:76px}h1,h2,h3,p{margin:0}i{font:italic 38px/1.2 Georgia,"Times New Roman",serif;color:#a62932;letter-spacing:-.025em}h1{font:700 36px/1.5 Georgia,"Songti SC",SimSun,serif;letter-spacing:.03em;margin-top:8px}h2{font-size:21px;margin:25px 0 12px}small{font-weight:bold;color:#a62932;font-size:12px;letter-spacing:.16em}section{padding-bottom:23px;border-bottom:1px solid #e3e0dc}ol{padding-left:1.4em}li{padding:3px 0 3px 7px}li::marker{color:#a62932;font-weight:600}a{color:#a62932;text-underline-offset:4px}p+p{margin-top:10px}p{color:#262626}code{color:#84232a;background:#f5e5e5;padding:3px 6px;border-radius:4px;font:15px Consolas,monospace;overflow-wrap:anywhere}.note{background:#f8efef;padding:12px 17px;border-left:3px solid #a62932;margin-top:13px}b{color:#171717}table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}td,th{padding:11px 9px;vertical-align:top;border-bottom:1px solid #e3e0dc}th{background:#f0f0ed;font-weight:600}td:first-child{width:24%;font-weight:600}details{padding:16px 0}summary{font-weight:600;cursor:pointer}details p{font-size:14px;margin-top:12px}footer{font-size:13px;margin-top:22px;color:#5f5f5f}@media(max-width:600px){header img{width:60px;height:60px}body{font-size:15px}h1{font-size:26px}i{font-size:30px}table{font-size:14px}}@media print{body{font-size:11pt}main{margin:0 auto;width:100%}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><div><small>EDGE · v1.0.0</small><h1><i>ReadAfar</i></h1><p>每日外刊精读 · 安装与使用</p></div><img src="assets/icon128.png" width="76" height="76" alt=""></header>
+<section>
+<h2>安装或更新</h2>
+<p class="note"><b>从原目录更新</b>　如果已把新版文件放到 Edge 正在使用的扩展目录，打开 <code>edge://extensions/</code>，找到原有扩展，点击「重新加载」的圆形箭头，然后重新打开插件。重新加载会清除当前阅读中的正文和译文。</p>
+<ol>
+<li>如果已经有 <code>ReadAfar</code> 文件夹，可直接使用。若拿到的是 <code>ReadAfar-v1.0.0.zip</code>，请先完整解压到准备长期保留的文件夹。</li>
+<li>在桌面版 Edge 地址栏输入 <code>edge://extensions/</code>，打开「开发人员模式」。</li>
+<li>点「加载解压缩的扩展」，选择<b>直接包含 manifest.json 的文件夹</b>。此版本的清单放在压缩包最外层。</li>
+<li>点击浏览器扩展菜单里的「ReadAfar」打开外刊首页。可将图标固定到工具栏。浏览器原有的首页和新标签页设置保持不变。</li>
+</ol>
+</section>
+<section>
+<h2>选择文章与阅读方式</h2>
+<p><b>选日期。</b> 首页打开时请求当日目录。用日历、前后箭头或顶部日期跳到历史日期。窄窗口请直接点顶部日期。停留在今天的目录且页面可见时，约每 30 分钟刷新一次，跨日后自动更新。阅读中、看往期或关闭页面时不定时获取新内容。</p>
+<p><b>选文章。</b> 按来源和主题筛选，「更多外刊」可以查找所有来源。仅在点击标题、勾选文章统计词数或确认下载时请求文章的公开页面。目录优先排列解释性内容，排除部分影音、交易和直播条目。日期按各刊归档标注，各地时差和更新延迟可能导致当天内容较少。可用 <code>2025-03-04</code> 尝试历史归档。</p>
+<p><b>按词数筛选。</b> 点「词数不限」，填写英文词数的下限、上限或两者，也可以用快捷范围。上下限都包含在内，留空的一侧不限制。点「应用筛选」后只显示范围内且有词数的文章，不会截断文章。点击「清除词数限制」恢复全部篇幅。</p>
+<p><b>统计未标词数的文章。</b> 已有词数来自原刊目录或本页已读的正文。可以勾选「全选」或点「逐篇选择」，再点「统计并筛选」。插件仅临时读取你勾选的正文，不翻译、不保存，统计时可以点「停止统计」。已统计的数字只留在当前目录内存中。原刊统计范围和插件能提取的英文正文可能不同，打开文章后以正文实际词数为准。缺少词数、无法读取的条目不会算作零词。</p>
+<p><b>顶栏图标。</b> 调色板右边依次是粘贴英文、阅读设置和读者支持。鼠标停在图标上可查看名称。</p>
+<p><b>读者支持。</b> 点齿轮右边的爱心，在顶栏下方展开感谢信、支付宝和微信收款码。再点一次或按 Esc 收起。两张码随插件提供，点爱发电链接才会在新标签页打开作者主页。</p>
+<p><b>切换主题。</b> 点右上角的调色板更换整个插件的颜色，首页、日历、文章、收藏和设置会同步变化。RA 图标始终为白底，不随主题变色。默认「经典外刊」，另有森林纸质、莫兰迪蓝灰、暖米棕、深色沉浸、极简明亮。点太阳或月亮可调整当前主题的明暗，也可以在调色板里开启「界面跟随系统」。颜色和明暗保存在本机。</p>
+<p><b>收藏。</b> 点标题右侧或阅读工具栏中的五角星，星星变成金色即已收藏。再点一次即可取消。在首页日历下方、选文说明上方点「收藏」，可查看全部日期的收藏。收藏只记录原刊条目，重新打开时需要联网。粘贴的文本可直接下载，不加入收藏。</p>
+<p><b>下载为 Word。</b> 在收藏列表或阅读工具栏点向下的下载箭头。默认「仅英文」，也可以选「中英对照」，再点「下载 Word」。文档保留文章标题和可取得的来源信息。双语版按一句英文、下一行中文排版，不受当前阅读模式影响。翻译不可用时可换用其他服务或只下载英文。导出仅限有权保存的内容，若原刊无法读取，请通过原刊查看。</p>
+<p><b>阅读模式。</b> 在文章上方的三种模式中选一种。也可按 Tab 聚焦当前选项，再用左右方向键切换。当前标签页记住选择，打开新标签页时默认为「中英对照」。</p>
+<ul>
+<li><b>纯英文</b>　隐藏中文并停止后续句子翻译，仍可点英文单词查词。</li>
+<li><b>逐句辅助</b>　进入时所有译文都收起。点句子右侧的「译」或这一行的空白处，只展开对应的中文，再点一次收起。可以同时展开多句。已译过的句子在同一篇文章和同一翻译服务下可直接复用。换文章或重新进入此模式，译文都先收起。</li>
+<li><b>中英对照</b>　每句英文下自动显示中文。滚动时按需翻译屏幕内和紧接下方的句子。</li>
+</ul>
+<p><b>查词。</b> 标题和正文中的单词都可以点击。词表支持常见词形还原，释义可能包含多个词义。用上下文判断。按 Esc 关闭词卡，再按一次返回目录。按 Tab 进入句子，左右键换词，回车查词。</p>
+</section>
+<section>
+<h2>选择翻译服务</h2>
+<p>在「阅读设置」中选择。翻译方式和字号仅在当前页面有效。</p>
+<table>
+<thead><tr><th>方式</th><th>使用条件与数据流向</th></tr></thead>
+<tbody>
+<tr><td>Edge 本机翻译</td><td>默认优先使用已就绪的英译中模型。提示可下载时，点击「下载并启用」。可用性取决于 Edge 版本、语言对和设备。英文由设备处理。</td></tr>
+<tr><td>MyMemory</td><td>免密钥。选择后点击「同意并启用在线翻译」，如 Edge 提示，请按需授予此站点访问权限。英文通过 HTTPS 查询参数发送。匿名服务有<a href="https://mymemory.translated.net/doc/usagelimits.php" rel="noreferrer">每日额度</a>，具体以服务方为准。</td></tr>
+<tr><td>Azure Translator</td><td>使用自己的 Azure 翻译服务订阅密钥。全局资源可留空区域，区域资源请填对应标识。服务可能扣减额度或收费。密钥仅在当前标签页的内存中使用，发送到微软翻译接口。</td></tr>
+</tbody></table>
+<p class="note"><b>不想发给在线服务时</b>，选回本机模式。若设备不支持，请点「仅用本地词表」。启用在线模式后，「中英对照」会发送可见及紧接下方的英文句子，「逐句辅助」仅发送手动展开的句子。点查本地未收录的单词时会发送该词。「纯英文」会暂停后续句子翻译，已发出的请求无法撤回。主动选择双语下载时，即使页面隐藏中文，仍会把尚未翻译的句子提交给所选翻译服务，直至导出全文。在线服务可能消耗额度或计费。请勿将敏感文本发给在线服务。</p>
+</section>
+<section>
+<h2>隐私与可用范围</h2>
+<p>本机只保存显示模式、配色和主动收藏的标题、来源、发布日期、原文链接。取消收藏会删除该条记录。下载的 .docx 由浏览器单独保存在下载位置，取消收藏不会删除已下载的文件。目录、正文、译文和查词结果在页面内存中处理。返回目录会清除当前正文和译文。网络请求使用不缓存模式并省略登录凭据。订阅源可能附带摘要或正文，扩展只提取目录字段。扩展不建立文章库、阅读历史或分析记录，不注入其他网页。随包的英汉词表可离线使用。</p>
+<p>外刊会收到目录和所选原文的请求。Edge 可能保留你授予的站点权限和下载的本机语言模型。浏览器、网络和在线服务可能各自记录访问。点击「原刊」会在独立标签页打开网站，适用正常浏览记录规则。</p>
+<p><b>目录为空或正文受限。</b> 检查网络与扩展的站点访问权限，展开错误详情，或换一天。来源改版、验证、订阅要求及地区限制都可能影响读取。插件不绕过登录或付费限制。可打开原刊查看，或使用「粘贴英文」阅读有权使用的文字。</p>
+<p><b>卸载。</b> 在 <code>edge://extensions/</code> 找到 ReadAfar，点击「删除」。如需移动已加载的文件夹，请从新路径重新加载。</p>
+</section>
+<section>
+<h2>题源与选材依据</h2>
+<p>共 21 家外刊。以下三家附第三方对真题的出处考证，其余来源按题材和推荐程度补充。本扩展没有考试机构背书，目录也不代表真题或预测题库。</p>
+<ul>
+<li><a href="https://english-exam.lazynote.cn/cet6/sections/2019-06-1/part3-section-c-1/" rel="noreferrer">The Guardian · 2019 年 6 月六级第 1 套 Section C 第一篇</a>。读取科学、教育、环境、科技与社会栏目的日归档。</li>
+<li><a href="https://english-exam.lazynote.cn/cet4/sections/2019-06-1/part3-section-c-2/" rel="noreferrer">The Independent · 2019 年 6 月四级第 1 套 Section C 第二篇</a>。从日归档按题材筛选。</li>
+<li><a href="https://english-exam.lazynote.cn/cet4/sections/2025-12-3/part3-section-c-2/" rel="noreferrer">Live Science · 2025 年 12 月四级第 3 套 Section C 第二篇</a>。从月度归档按日筛选。</li>
+</ul>
+<p><b>可按往期日期查询的来源</b> 包括 The Guardian、The Independent、Live Science、The Week、Popular Science、Reader’s Digest 和 The New York Times。可用日期取决于原刊提供的归档和接口。部分刊物近期通过订阅渠道补充，未必覆盖所有栏目。</p>
+<p><b>近期订阅与栏目</b> 包括 The Conversation、Psychology Today、ScienceDaily、BBC、Scientific American、NPR、The Economist、The Atlantic、Quartz、Harvard Business Review、BPS Research Digest、Discover Magazine、Science 和 Forbes。这些来源仅在最近 30 个日历日内查询，若原刊只保留几条更新，实际可查窗口会更短。</p>
+<p>英汉主词表包含 14,588 个词条，整理自 <a href="https://github.com/KyleBing/english-vocabulary" rel="noreferrer">KyleBing / english-vocabulary</a>，附<a href="CREDITS.txt">许可和文件版本</a>。另补充了少量常用缩写与词形规则。</p>
+</section>
+<details><summary>开发与复测</summary>
+<p>扩展本身可直接加载，无需构建、Node.js 或后台服务器。<code>checks</code> 仅供开发复测。该目录与扩展入口文件同级。</p>
+<p>测试参考环境为 Windows、桌面 Edge 159、Node.js 24。进入解压目录，运行 <code>node --test checks/unit.mjs</code>。界面测试另需 Playwright，可运行 <code>npm install --no-save playwright@1.62.1</code>，再运行 <code>node checks/edge-check.cjs</code>。界面测试仅在独立的临时浏览器配置中运行，归档、正文、模型响应、可选权限确认和在线翻译结果使用模拟数据。</p>
+<p>已用模拟数据验证 21 家来源的筛选与阅读流程。未逐站完成实时联网及翻译服务的全流程实测。机译、自动断句与网页正文识别均可能有误，关键内容请对照原文。</p>
+</details>
+<footer>安装参考 · <a href="https://learn.microsoft.com/microsoft-edge/extensions-chromium/getting-started/extension-sideloading" rel="noreferrer">Microsoft Edge 本地加载</a>　<a href="https://learn.microsoft.com/zh-cn/microsoft-edge/web-ai/translator-api" rel="noreferrer">Edge Translator API</a>　<a href="https://mymemory.translated.net/doc/spec.php" rel="noreferrer">MyMemory API</a>　<a href="https://learn.microsoft.com/en-us/azure/ai-services/translator/text-translation/reference/v3/translate" rel="noreferrer">Azure Translator</a></footer>
+</main>
+</body>
+</html>

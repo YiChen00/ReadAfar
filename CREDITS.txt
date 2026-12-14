@@ -1,0 +1,39 @@
+英汉词表 · 释义经合并、去重和格式整理
+https://github.com/KyleBing/english-vocabulary
+3 四级-乱序.txt • Git blob 582c021ead732e48f0428991a58c9eff72380ccf
+4 六级-乱序.txt • Git blob a360db46d090d0fee559be451871e42dd0e16bcd
+1 初中-乱序.txt • Git blob 21f5b816b88b46572160a490d15956df7e73f6f5
+2 高中-乱序.txt • Git blob a93b7f6edfd419d4575d878760b78a0a6931cf0e
+5 考研-乱序.txt • Git blob c8de8bff8d241667bf76e320d757d7c2fb2a83c8
+6 托福-乱序.txt • Git blob 8d98901b6ba8b1f304c99ebace078c37d334b837
+7 SAT-乱序.txt • Git blob 232b048f764cd57db66ea77ec45936d480e36bce
+
+BSD 3-Clause License
+
+Copyright (c) 2022-2026, KyleBing
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+

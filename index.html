@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ReadAfar</title>
+<link id="app-icon" rel="icon" href="assets/icon32.png">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.7v2.1M12 20.2v2.1M1.7 12h2.1m16.4 0h2.1M4.7 4.7l1.5 1.5m11.6 11.6 1.5 1.5M4.7 19.3l1.5-1.5M17.8 6.2l1.5-1.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13.4A9.1 9.1 0 0 1 10.6 3 9.2 9.2 0 1 0 21 13.4Z"/><path d="M17.7 2.5v5M15.2 5h5M14 9.6h.1"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><path d="M8.7 4.5H6.8a2.8 2.8 0 0 0-2.8 2.8v11.1a2.8 2.8 0 0 0 2.8 2.8h5M15.3 4.5h2.1A2.6 2.6 0 0 1 20 7.1v2M8 11h5m-5 4h2M13.4 18.3l6.1-6.1 2.3 2.3-6.1 6.1-3 .7z"/><rect x="8.5" y="2.5" width="7" height="4.1" rx="1.7"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.4 3.8 12.5a5.5 5.5 0 0 1 7.8-7.8l.4.5.4-.5a5.5 5.5 0 0 1 7.8 7.8Z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M10.8 2.5h2.4c.8 0 1 .6 1.2 1.4l.3 1 2.1 1.2 1.2-.3c.8-.2 1.2 0 1.6.7l1.3 2.2c.4.7.2 1.2-.4 1.8l-.9.8v2l.9.9c.6.6.7 1.1.3 1.8l-1.3 2c-.4.7-1 .9-1.7.6l-1.1-.3-2 1.1-.4 1.1c-.2.7-.6 1-1.4 1h-2c-.8 0-1.2-.3-1.4-1l-.4-1.1-2-1.1-1.1.3c-.7.3-1.3.1-1.7-.6l-1.3-2c-.4-.7-.3-1.2.3-1.8l.9-.9v-2l-.9-.8c-.6-.6-.8-1.1-.4-1.8l1.3-2.2c.4-.7.8-.9 1.6-.7l1.2.3 2.1-1.2.3-1c.2-.8.4-1.4 1.2-1.4Z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.1" y="4.7" width="17.8" height="16.2" rx="3.2"/><path d="M7.5 2.5v4m9-4v4M3.5 9.8h17M7.8 14H8m3.9 0h.2m3.9 0h.2M7.8 17.5H8m3.9 0h.2" /></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m6.5-6.5L4 12l6.5 6.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3.5 12h16.2M13 5.3l6.7 6.7-6.7 6.7"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.7 5.8-6.1 6.1 6.1 6.2"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.3 5.8 6.1 6.1-6.1 6.2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m5.8 9.1 6.2 6.2 6.2-6.2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 8.8a8.7 8.7 0 0 0-15.7-2M20.5 4v5.2h-5.2M3.5 15.2a8.7 8.7 0 0 0 15.7 2M3.5 20v-5.2h5.2"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 7.5h3.1m5.5 0H21m-18 9h9.4m5.5 0H21"/><circle cx="8.8" cy="7.5" r="2.7"/><circle cx="15.2" cy="16.5" r="2.7"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 11.2h1.3v5.2m-1.6 0h3.2m-2-9h.2" /></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6q-4-2.5-9.5-1.4v14Q8 17.5 12 20q4-2.5 9.5-1.4v-14Q16 3.5 12 6v14M6 9l2.7.5M6 13l2.7.5M15.3 9.5 18 9"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5.6 5.6 18.4 18.4m0-12.8L5.6 18.4"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M10.6 4.5H6.7A3.2 3.2 0 0 0 3.5 7.7v9.6a3.2 3.2 0 0 0 3.2 3.2h9.6a3.2 3.2 0 0 0 3.2-3.2v-3.9m-6-10h7v7m0-7-10 10"/></symbol>
+  <symbol id="i-guardian" viewBox="0 0 24 24"><rect x="3" y="3" width="14.3" height="17.8" rx="2.5"/><path d="M17.3 8H21v10a2.8 2.8 0 0 1-2.8 2.8H15M6.7 7.5h6.9m-6.9 4h6.9m-6.9 4h3.9"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse rx="10" ry="4.2" cx="12" cy="12" transform="rotate(44 12 12)"/><ellipse rx="10" ry="4.2" cx="12" cy="12" transform="rotate(-44 12 12)"/></symbol>
+  <symbol id="i-indy" viewBox="0 0 24 24"><path d="M3 21 15 9m-9.9 9.9 1-7A10 10 0 0 1 19.7 3.2L21 4.5A10.5 10.5 0 0 1 16.8 15l-4 .4 1 1.6c-1.8 1-5.3 1.6-8.7 1.9Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-words" viewBox="0 0 24 24"><path d="M4 6h16M4 12h12M4 18h8"/></symbol>
+  <symbol id="i-favorite" viewBox="0 0 24 24"><path d="M10.8 3.2q1.2-2.4 2.4 0l2.37 4.85 5.24.76q2.62.38.75 2.23l-3.8 3.7.9 5.25q.44 2.6-1.89 1.37L12 18.83l-4.77 2.53q-2.33 1.23-1.89-1.37l.9-5.25-3.8-3.7q-1.87-1.85.75-2.23l5.24-.76Z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9.1 9.1 0 0 0 0 18c1.6 0 2.2-1.2 1.6-2.5l-.5-1.1a2 2 0 0 1 1.8-2.9h2.4c2.4 0 3.9-1.8 3.9-4C21.2 6.1 16.8 3 12 3Z"/><g fill="currentColor" stroke="none"><circle cx="7.2" cy="13.1" r="1.3"/><circle cx="8.4" cy="8.6" r="1.3"/><circle cx="12.8" cy="7" r="1.3"/><circle cx="16.7" cy="9.4" r="1.3"/></g></symbol>
+  <symbol id="i-check-tone" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+</svg>
+<header class="bar">
+  <div class="wrap top">
+    <div class="brand"><img id="brand-mark" src="assets/icon128.png" width="36" height="36" alt=""><em>ReadAfar</em></div>
+    <div class="tools">
+      <div class="appearance">
+      <div class="mode-switch" role="group" aria-label="显示模式">
+        <button data-mode="day" aria-pressed="true" aria-label="白天模式" title="白天模式"><svg aria-hidden="true" class="ico"><use href="#i-sun"/></svg></button>
+        <button data-mode="night" aria-pressed="false" aria-label="黑夜模式" title="黑夜模式"><svg aria-hidden="true" class="ico"><use href="#i-moon"/></svg></button>
+      </div>
+      <button id="palette-button" popovertarget="palette" aria-expanded="false" aria-controls="palette" aria-label="选择主题配色" title="主题配色"><svg aria-hidden="true" class="ico"><use href="#i-palette"/></svg></button>
+      <div id="palette" popover="auto" role="group" aria-labelledby="palette-title">
+        <h2 id="palette-title">主题配色</h2>
+        <div class="palette-grid">
+          <button data-tone="forest" aria-label="森林纸质" aria-pressed="false"><span class="swatch" aria-hidden="true"><b>Aa</b><i></i></span>森林纸质<svg aria-hidden="true" class="ico tick"><use href="#i-check-tone"/></svg></button>
+          <button data-tone="editorial" aria-label="经典外刊" aria-pressed="false"><span class="swatch" aria-hidden="true"><b>Aa</b><i></i></span>经典外刊<svg aria-hidden="true" class="ico tick"><use href="#i-check-tone"/></svg></button>
+          <button data-tone="slate" aria-label="莫兰迪蓝灰" aria-pressed="false"><span class="swatch" aria-hidden="true"><b>Aa</b><i></i></span>莫兰迪蓝灰<svg aria-hidden="true" class="ico tick"><use href="#i-check-tone"/></svg></button>
+          <button data-tone="sepia" aria-label="暖米棕" aria-pressed="false"><span class="swatch" aria-hidden="true"><b>Aa</b><i></i></span>暖米棕<svg aria-hidden="true" class="ico tick"><use href="#i-check-tone"/></svg></button>
+          <button data-tone="night" aria-label="深色沉浸" aria-pressed="false"><span class="swatch" aria-hidden="true"><b>Aa</b><i></i></span>深色沉浸<svg aria-hidden="true" class="ico tick"><use href="#i-check-tone"/></svg></button>
+          <button data-tone="white" aria-label="极简明亮" aria-pressed="false"><span class="swatch" aria-hidden="true"><b>Aa</b><i></i></span>极简明亮<svg aria-hidden="true" class="ico tick"><use href="#i-check-tone"/></svg></button>
+        </div>
+        <div class="picker-foot"><span>应用到整个插件</span><label><input type="checkbox" id="auto-mode">界面跟随系统</label></div>
+      </div>
+      </div>
+      <button type="button" id="paste" class="iconbtn tool-action" aria-label="粘贴英文" title="粘贴英文"><svg aria-hidden="true" class="ico"><use href="#i-paste"/></svg></button>
+      <button type="button" id="settings" class="iconbtn tool-action" aria-label="阅读设置" title="阅读设置"><svg aria-hidden="true" class="ico"><use href="#i-settings"/></svg></button>
+      <button type="button" id="support-toggle" class="iconbtn tool-action" aria-label="读者支持" title="读者支持" aria-controls="reader-support" aria-expanded="false"><svg aria-hidden="true" class="ico"><use href="#i-heart"/></svg></button>
+    </div>
+  </div>
+</header>
+<section id="reader-support" aria-labelledby="support-title" hidden>
+  <div class="wrap support-layout">
+    <div class="support-letter">
+      <h2 id="support-title">咦，你翻到这一页啦！</h2>
+      <p>做「ReadAfar」的时候，我偷偷许了一个愿，希望能把你的「今天又该学英语了」，变成「咦，这篇文章有点意思」。</p>
+      <p>如果它偶尔做到了，不妨请我喝杯咖啡，给下一次更新续点灵感 ☕</p>
+      <p>当然，你愿意常来翻翻，就是一件让我很开心的事。</p>
+      <p class="signoff">谢谢你，我们下一页见！</p>
+      <a class="support-link" href="https://afdian.com/a/CCking117" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开爱发电，CCking117">爱发电 <span>afdian.com/a/CCking117</span><svg aria-hidden="true" class="ico"><use href="#i-ext"/></svg></a>
+    </div>
+    <div class="support-codes">
+      <figure>
+        <div class="code-paper"><img src="assets/alipay.jpg" width="1073" height="1073" alt="支付宝收款码"></div>
+        <figcaption>支付宝</figcaption>
+      </figure>
+      <figure>
+        <div class="code-paper"><img src="assets/wechat.jpg" width="360" height="360" alt="微信收款码"></div>
+        <figcaption>微信</figcaption>
+      </figure>
+    </div>
+    <button type="button" id="support-fold" aria-controls="reader-support">收起<svg aria-hidden="true" class="ico"><use href="#i-down"/></svg></button>
+  </div>
+</section>
+<main class="wrap" id="shelf">
+  <section class="mast">
+    <div class="mast-copy">
+      <p class="kicker"><span aria-hidden="true"></span>拾一页文字，见一方世界</p>
+      <h1>每日外刊<span class="seal"></span></h1>
+      <div class="dateline">
+        <button id="date-launch" aria-label="选择发布日期"><svg aria-hidden="true" class="ico"><use href="#i-cal"/></svg><span id="today-label"></span></button>
+        <span class="day-actions">
+          <button class="iconbtn" id="previous-day" aria-label="前一天" title="前一天"><svg aria-hidden="true" class="ico"><use href="#i-prev"/></svg></button>
+          <button class="iconbtn" id="next-day" aria-label="后一天" title="后一天"><svg aria-hidden="true" class="ico"><use href="#i-next"/></svg></button>
+        </span>
+        <button id="refresh" class="iconbtn" aria-label="刷新目录" title="刷新目录"><svg aria-hidden="true" class="ico"><use href="#i-refresh"/></svg></button>
+        <input type="date" id="day" aria-label="指定发布日期" tabindex="-1">
+      </div>
+    </div>
+  </section>
+  <div class="layout">
+    <section aria-label="当日文章" class="left">
+      <div class="index-top">
+        <div id="tabs" role="group" aria-label="按外刊筛选">
+          <button data-source="all" aria-pressed="true">全部<span id="total"></span></button>
+          <button data-source="guardian" aria-pressed="false">卫报</button>
+          <button data-source="indy" aria-pressed="false">独立报</button>
+          <button data-source="live" aria-pressed="false">Live Science</button>
+          <label class="publication-choice">
+            <select id="more-source" aria-label="更多外刊"><option value="all">全部外刊</option></select>
+            <span aria-hidden="true" id="more-label">更多外刊</span><svg aria-hidden="true" class="ico"><use href="#i-down"/></svg>
+          </label>
+        </div>
+        <div class="filters">
+          <button id="word-limit" aria-haspopup="dialog" aria-controls="word-dialog" title="筛选英文词数"><svg class="ico" aria-hidden="true"><use href="#i-words"/></svg><span id="limit-text">词数不限</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
+          <div class="select-wrap"><svg aria-hidden="true" class="ico"><use href="#i-filter"/></svg><select id="topic" aria-label="按主题筛选"><option value="">全部主题</option></select><svg aria-hidden="true" class="ico"><use href="#i-down"/></svg></div>
+        </div>
+      </div>
+      <div id="length-results" hidden>
+        <span role="status" id="length-summary"></span>
+        <button id="length-check" hidden>选择文章统计</button>
+        <button id="length-stop" hidden>停止统计</button>
+        <button id="length-clear">清除词数限制</button>
+      </div>
+      <div id="index-status" role="status" aria-live="polite"></div>
+      <ol id="stories"></ol>
+      <section id="empty" hidden>
+        <svg aria-hidden="true" class="ico"><use href="#i-book"/></svg><h2 id="empty-title"></h2><p id="empty-tip"></p>
+        <div class="center"><button class="btn primary" id="recover"></button><button class="btn" id="paste-empty"><svg aria-hidden="true" class="ico"><use href="#i-paste"/></svg><span>粘贴英文</span></button></div>
+      </section>
+      <details id="errors" hidden><summary></summary><div id="error-items"></div></details>
+    </section>
+    <aside class="rail" aria-label="日期、收藏与选文说明">
+      <section class="calendar" aria-label="选择日期">
+        <div class="monthbar">
+          <button id="month-label" title="跳到指定日期"></button>
+          <button id="today" class="mini">今天</button>
+          <div class="push"></div>
+          <button class="iconbtn" id="prev-month" title="上个月" aria-label="上个月"><svg aria-hidden="true" class="ico"><use href="#i-prev"/></svg></button>
+          <button class="iconbtn" id="next-month" title="下个月" aria-label="下个月"><svg aria-hidden="true" class="ico"><use href="#i-next"/></svg></button>
+        </div>
+        <div class="week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+        <div id="grid"></div>
+      </section>
+      <div class="aside-links">
+        <button id="open-favorites" aria-haspopup="dialog" aria-controls="favorites" title="我的收藏"><svg class="ico" aria-hidden="true"><use href="#i-favorite"/></svg>收藏<span class="push"></span><span id="fav-count"></span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+        <button id="explain"><svg aria-hidden="true" class="ico"><use href="#i-info"/></svg>选文说明<span class="push"></span><svg aria-hidden="true" class="ico"><use href="#i-next"/></svg></button></div>
+    </aside>
+  </div>
+</main>
+<main id="reader" class="wrap" hidden>
+  <div class="reading-tools">
+    <button id="back" class="btn quiet"><svg aria-hidden="true" class="ico"><use href="#i-back"/></svg>返回目录</button>
+    <div class="push"></div>
+    <div class="fontset"><button id="smaller" title="缩小字号" aria-label="缩小字号">A−</button><button id="larger" title="放大字号" aria-label="放大字号">A+</button></div>
+    <div id="reading-modes" role="radiogroup" aria-label="阅读模式">
+      <label title="仅显示英文，仍可点击单词查词"><input type="radio" name="reading-mode" id="mode-english" value="english"><span>纯英文</span></label>
+      <label title="先隐藏中文，点每句旁的「译」展开或收起译文"><input type="radio" name="reading-mode" id="mode-assist" value="assist"><span>逐句辅助</span></label>
+      <label title="每句英文下方自动显示中文"><input type="radio" name="reading-mode" id="mode-parallel" value="parallel" checked><span>中英对照</span></label>
+    </div>
+    <button id="save-current" class="star" aria-label="收藏文章" hidden><svg class="ico" aria-hidden="true"><use href="#i-favorite"/></svg></button>
+    <button id="export-current" class="iconbtn" title="下载 Word 文档" aria-label="下载 Word 文档" hidden><svg aria-hidden="true" class="ico"><use href="#i-download"/></svg></button>
+    <a id="external" target="_blank" rel="noreferrer noopener" class="btn" hidden>原刊 <svg aria-hidden="true" class="ico"><use href="#i-ext"/></svg></a>
+  </div>
+  <article class="reading">
+    <div id="byline" class="kicker"></div>
+    <h1 id="headline" lang="en" tabindex="-1"></h1>
+    <div id="stats"></div>
+    <div id="load-note" role="status"></div>
+    <div id="translate-note" hidden>
+      <span id="message" role="status"></span><button id="retry-translate" hidden>重试</button><button id="engine-link">选择翻译方式</button>
+    </div>
+    <div id="pairs" data-size="1"></div>
+    <div id="reader-end" hidden><button id="back-bottom" class="btn"><svg aria-hidden="true" class="ico"><use href="#i-back"/></svg>返回目录</button></div>
+  </article>
+</main>
+<footer class="wrap footer"><span><em>ReadAfar</em></span><span>按需读取原文 · 插件不保存正文</span></footer>
+<div id="definition" role="region" aria-label="英文词义" hidden>
+  <button class="iconbtn" id="close-def" aria-label="关闭释义"><svg aria-hidden="true" class="ico"><use href="#i-close"/></svg></button>
+  <strong lang="en" id="term"></strong><div id="gloss"></div>
+  <div class="word-foot"><span id="basis"></span><button id="retry-word" hidden>选择翻译方式</button></div>
+</div>
+<div id="save-note" role="status" popover="manual"></div>
+<dialog id="word-dialog" aria-labelledby="word-heading">
+  <button data-close class="iconbtn x" aria-label="关闭"><svg aria-hidden="true" class="ico"><use href="#i-close"/></svg></button>
+  <h2 id="word-heading">筛选英文词数</h2>
+  <p class="sub">按英文正文的总词数筛选。上下限均包含在内，留空表示不限。</p>
+  <form id="word-form" novalidate>
+    <div class="bounds">
+      <label>最少词数<input id="word-min" type="number" min="0" step="1" inputmode="numeric" placeholder="不限" aria-describedby="word-error"></label>
+      <span aria-hidden="true">—</span>
+      <label>最多词数<input id="word-max" type="number" min="1" step="1" inputmode="numeric" placeholder="不限" aria-describedby="word-error"></label>
+    </div>
+    <div id="word-error" role="alert"></div>
+    <div id="word-presets" role="group" aria-label="常用词数范围">
+      <button type="button" data-range=",500">500 词以内</button>
+      <button type="button" data-range="501,1000">501–1000 词</button>
+      <button type="button" data-range="1001,">1001 词以上</button>
+    </div>
+    <div class="count-options">
+      <p id="word-coverage" role="status"></p>
+      <div id="unmeasured" hidden>
+        <div class="count-options-top">
+          <label><input id="measure-all" type="checkbox"><span id="measure-all-text"></span></label>
+          <button type="button" id="pick-titles" aria-expanded="false" aria-controls="measure-list">逐篇选择</button>
+        </div>
+        <div id="measure-list" hidden></div>
+        <small>只临时读取勾选的原文统计词数，不翻译、不保存。未确认词数的文章不计入筛选结果。</small>
+      </div>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" id="word-reset" class="btn">重置</button>
+      <button type="submit" id="word-apply" class="btn primary">应用筛选</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="favorites" aria-labelledby="fav-title">
+  <button data-close class="iconbtn x" aria-label="关闭"><svg aria-hidden="true" class="ico"><use href="#i-close"/></svg></button>
+  <h2 id="fav-title">我的收藏</h2>
+  <p class="sub">收藏仅保留标题、日期、来源和链接。点击下载图标可将文章保存为 Word 文档。</p>
+  <ol id="fav-list"></ol>
+  <div id="fav-empty"><svg class="ico" aria-hidden="true"><use href="#i-favorite"/></svg><p>点击文章旁的五角星，即可在这里找到它。</p></div>
+</dialog>
+<dialog id="download" aria-labelledby="download-heading">
+  <h2 id="download-heading">下载 Word 文档</h2>
+  <p class="sub" id="download-title" lang="en"></p>
+  <fieldset id="download-options">
+    <legend>文档内容</legend>
+    <label><input type="radio" id="download-en" name="doc-type" value="en" checked><span><b>仅英文</b><small>保留原文、标题和出处。</small></span></label>
+    <label><input type="radio" id="download-both" name="doc-type" value="both"><span><b>中英对照</b><small>每句英文下方附上对应的中文译文。</small></span></label>
+  </fieldset>
+  <p id="download-info"></p>
+  <button id="download-settings" hidden>选择翻译方式</button>
+  <div id="download-status" role="status"></div>
+  <div class="dialog-actions"><button id="download-cancel" class="btn">取消</button><button id="download-start" class="btn primary"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span id="download-caption">下载 Word</span></button></div>
+</dialog>
+<dialog id="config" aria-labelledby="config-title">
+  <button data-close class="iconbtn x" aria-label="关闭"><svg aria-hidden="true" class="ico"><use href="#i-close"/></svg></button>
+  <h2 id="config-title">阅读设置</h2>
+  <p class="sub">翻译方式仅在此标签页内有效。离线查词始终可用。</p>
+  <fieldset id="choices">
+    <legend>中文翻译</legend>
+    <label><input type="radio" name="engine" value="edge" checked><span><b>Edge 本机翻译</b><small id="device">正在检测英译中模型…</small></span></label>
+    <label><input type="radio" name="engine" value="memory"><span><b>MyMemory 在线翻译</b><small>免密钥，有每日额度。按阅读模式发送可见及相邻的英文句子或手动展开的句子，查词时发送本地未收录的词。双语下载会提交全文中尚未翻译的句子。<a href="https://mymemory.translated.net/terms-and-conditions" target="_blank" rel="noreferrer noopener">服务条款 ↗</a></small></span></label>
+    <label><input type="radio" name="engine" value="azure"><span><b>Azure Translator</b><small>双语下载会提交全文中尚未翻译的句子。按阅读模式发送可见及相邻的英文句子或手动展开的句子，查词时发送本地未收录的词，按你的 Azure 账户计费或扣除额度。</small></span></label>
+  </fieldset>
+  <section id="azure-fields" hidden>
+    <input type="password" id="key" maxlength="256" placeholder="订阅密钥，仅本页内存使用" aria-label="订阅密钥" autocomplete="off">
+    <input type="text" id="region" placeholder="区域，如 eastasia（全局资源留空）" aria-label="区域" maxlength="40" autocomplete="off">
+  </section>
+  <div id="config-info"></div>
+  <div role="status" id="config-result"></div>
+  <div class="dialog-actions"><button class="btn" data-close>取消</button><button class="btn primary" id="apply">使用本机翻译</button></div>
+</dialog>
+<dialog id="import" aria-labelledby="import-title">
+  <button data-close class="iconbtn x" aria-label="关闭"><svg aria-hidden="true" class="ico"><use href="#i-close"/></svg></button>
+  <h2 id="import-title">粘贴英文</h2>
+  <p class="sub" id="import-tip">仅粘贴有权使用的内容。关闭窗口后输入即清空。</p>
+  <textarea id="input" aria-label="英文原文" spellcheck="false" autocomplete="off" maxlength="45000" rows="9" lang="en" placeholder="Paste the English text here…"></textarea>
+  <div id="import-note"></div>
+  <div class="dialog-actions"><button class="btn" data-close>取消</button><button id="start" class="btn primary">开始阅读 <svg aria-hidden="true" class="ico"><use href="#i-arrow"/></svg></button></div>
+</dialog>
+<dialog id="about" aria-labelledby="about-title">
+  <button data-close class="iconbtn x" aria-label="关闭"><svg aria-hidden="true" class="ico"><use href="#i-close"/></svg></button>
+  <h2 id="about-title">选文说明</h2>
+  <p>从 21 家外刊的公开目录和订阅中筛选教育、社会、科学、心理、商业等题材，优先展示解释性报道。</p>
+  <p>在「更多外刊」中按来源筛选。日期以原刊标注或当地发布日期为准。标有「近期」的来源只在最近 30 天内查询，实际可查天数取决于订阅长度。目录不代表原刊当日全部文章。</p>
+  <p>「词数不限」可设置英文词数范围。优先使用原刊标注的词数，阅读或勾选统计后按提取到的英文正文重新计数。无法确认词数的文章不会混入筛选结果。</p>
+  <p>仅在点选标题、勾选文章统计词数或确认下载后访问文章页。部分文章需要订阅或登录，可点「原刊」查看。插件在本机保存界面明暗和主题配色，以及你主动收藏的标题、来源、日期与链接。不保存正文、译文和查词记录。查词优先用本地词表，在线翻译需主动开启。</p>
+  <p>词表经整理自 <a href="https://github.com/KyleBing/english-vocabulary" target="_blank" rel="noreferrer noopener">KyleBing / english-vocabulary ↗</a>，共 14,588 项。<a href="CREDITS.txt" target="_blank" rel="noopener">许可与署名</a></p>
+  <div class="dialog-actions"><button class="btn primary" data-close>知道了</button></div>
+</dialog>
+</body></html>
