@@ -33,7 +33,10 @@ const run=async()=>{
    const snap=async name=>{if(process.env.READAFAR_CAPTURE)await p.screenshot({path:path.join(process.env.READAFAR_CAPTURE,name+'.png')});};
    p.on('pageerror',e=>errors.push(e.message));
    p.on('console',m=>{if(m.type()==='error' && !m.text().includes('Failed to load resource'))errors.push(m.text());});
+   let hold=false,release;
+   const held=new Promise(resolve=>release=resolve);
    await p.route('https://**/*',async route=>{
+     if (hold && !route.request().url().includes('livescience.com/archive/')) await held;
      const req=route.request(),url=new URL(req.url()),routePath=url.pathname;
      const send=html=>route.fulfill({status:200,contentType:'text/html;charset=utf-8',body:html});
      const stop=type=>requests.push({type,routePath,href:req.url(),headers:req.headers()});
@@ -167,12 +170,12 @@ const run=async()=>{
    await ready();
    const manifest=await p.evaluate(()=>chrome.runtime.getManifest());
    assert.deepEqual([manifest.name,manifest.short_name,manifest.action.default_title,manifest.version],
-     ['ReadAfar','ReadAfar','ReadAfar','1.0.0']);
+     ['ReadAfar','ReadAfar','ReadAfar','1.1.0']);
    assert.equal(await p.title(),'ReadAfar');
    assert.equal(await loc('.brand').innerText(),'ReadAfar');
    assert.equal(await loc('.footer>span').first().innerText(),'ReadAfar');
    assert.equal(await loc('.brand em').evaluate(el=>getComputedStyle(el).fontStyle),'italic');
-   console.log('PASS ReadAfar 1.0.0 installed, including tab title, wordmark, and toolbar name');
+   console.log('PASS ReadAfar 1.1.0 installed, including tab title, wordmark, and toolbar name');
    await checkPalette('editorial');
    await snap('home');assert.ok((await contrast())>7);
    const supportButton='#settings + #support-toggle';
@@ -230,10 +233,39 @@ const run=async()=>{
    assert.equal(await loc('#tabs #open-favorites').count(),0);
    const cal=await loc('.calendar').boundingBox(),fav=await loc('#open-favorites').boundingBox(),about=await loc('#explain').boundingBox();
    assert.ok(fav.y>=cal.y+cal.height && fav.y+fav.height<=about.y);
+   // Exercise real CSS reflow on the same catalogue, including a long unbroken word.
+   const firstRow=await loc('.story').first().elementHandle();
+   const stressTitle=loc('.story-title').nth(1);
+   const oldTitle=await stressTitle.textContent();
+   await stressTitle.evaluate(el=>el.textContent='Long headline '+ 'W'.repeat(80));
+   for(const [width,columns] of [[320,1],[390,1],[768,1],[866,1],[1024,1],[1280,2],
+     [1440,2],[1920,3],[2560,3],[3440,4],[3840,5],[1400,2]]){
+     await p.setViewportSize({width,height:940});
+     const metrics=await p.evaluate(()=>{
+       const box=s=>document.querySelector(s).getBoundingClientRect();
+       const rows=[...document.querySelectorAll('.story')];
+       const first=rows[0].getBoundingClientRect();
+       const firstLine=rows.filter(row=>row.getBoundingClientRect().top===first.top);
+       const last=firstLine.at(-1).getBoundingClientRect();
+       const fit=rows.every(row=>{
+         const title=row.querySelector('.story-title'),star=row.querySelector('.star');
+         return title.scrollWidth<=title.clientWidth+1 &&
+           title.getBoundingClientRect().right<=star.getBoundingClientRect().left+1;
+       });
+       return {columns:firstLine.length,fit,full:box('#shelf').width>=.89*innerWidth,
+         edges:Math.abs(last.right-box('.left').right)<1 && Math.abs(first.left-box('.top').left)<1,
+         rail:box('.calendar').width>0,overflow:document.documentElement.scrollWidth>innerWidth};
+     });
+     assert.deepEqual(metrics,{columns,fit:true,full:true,edges:true,rail:width>=866,overflow:false},'catalogue layout '+width);
+   }
+   await stressTitle.evaluate((el,title)=>el.textContent=title,oldTitle);
+   assert.ok(await firstRow.evaluate(row=>row===document.querySelector('.story')));
+   console.log('PASS fluid catalogue, stable rows, long headlines and star clearance from 320 to 3840 CSS pixels');
    const readRow=loc('li.story .read').first();
-   const rowY=(await readRow.boundingBox()).y;
+   const rowY=(await readRow.boundingBox()).y;const titleY=(await readRow.locator('.story-title').boundingBox()).y;
    await readRow.hover();await delay(420);
-   assert.ok((await readRow.boundingBox()).y<rowY-2);
+   assert.equal((await readRow.boundingBox()).y,rowY);
+   assert.ok((await readRow.locator('.story-title').boundingBox()).y<titleY-2);
    assert.ok(await loc('.story').first().evaluate(n=>{const s=getComputedStyle(n,'::before');return s.boxShadow!=='none' && Number(s.opacity)>0.9}));
    await snap('hover');
    await p.emulateMedia({reducedMotion:'reduce'});
@@ -390,13 +422,15 @@ const run=async()=>{
    assert.equal(await loc('.reveal-line:visible').count(),48);
    assert.equal(await loc('.cn:visible').count(),0);
    assert.equal(await loc('#translate-note').isVisible(),false);
-   for(const width of [320,361,390,426,480,550,600,601,650,651,800,801,950]){
+   for(const width of [320,361,390,426,480,550,600,601,650,651,800,801,950,980,1440,1920,2560]){
      await p.setViewportSize({width,height:820});
      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth && document.querySelector('#external').getBoundingClientRect().right<=innerWidth),'Reader overflow '+width);
      assert.ok(await p.evaluate(()=>{
        const box=q=>document.querySelector(q).getBoundingClientRect(),bar=box('.reading-tools');
        const group=box('#reading-modes'),reveal=box('.reveal-line');
-       return group.bottom<=bar.bottom && group.right<=bar.right+1 && box('#external').right<=bar.right+1 &&
+       return bar.width>=innerWidth*.89 && box('.reading').width<=1041 &&
+         box('.sentence-star').right<=box('.en').left && group.bottom<=bar.bottom &&
+         group.right<=bar.right+1 && box('#external').right<=bar.right+1 &&
          [...document.querySelectorAll('#reading-modes span')].every(n=>n.scrollWidth<=n.clientWidth+1) &&
          reveal.left>=box('.en').right && reveal.right<=box('.reading').right+1;
      }),'reader mode or disclosure overlap '+width);
@@ -699,6 +733,91 @@ const run=async()=>{
      await click('#length-clear');
    }
    console.log('PASS explicit word counting by chosen title, select-all, protected article, date reset, cancellation and narrow windows');
+   await p.setViewportSize({width:1320,height:870});
+   await click('[data-source=all]');
+   hold=true;
+   await click('#previous-day');
+   await loc('.story .read').first().waitFor();
+   const entry=await loc('.story .read').first().elementHandle();
+   await entry.hover();await delay(250);
+   const before=await entry.boundingBox();
+   release();await ready();await delay(250);
+   assert.equal(await entry.evaluate(el=>el===document.querySelector('.read')),true);
+   assert.equal((await entry.boundingBox()).y,before.y);
+   assert.ok(await loc('.story').count()>2);
+   await p.mouse.move(0,0);
+   console.log('PASS hovered title and position remain fixed across late replies on a different day');
+   // Check old articles, independent group namespaces, no network on explicit saves.
+   const sample=await loc('#stories .read').first().evaluate(el=>({
+     url:el.dataset.url, title:el.querySelector('.story-title').textContent
+   }));
+   await click('#stories .star');
+   const oldArticles=await p.evaluate(()=>JSON.parse(localStorage.getItem('folio.favorites')));
+   assert.equal(oldArticles[0].title,sample.title);
+   assert.deepEqual(Object.keys(oldArticles[0]).sort(),['day','source','title','url']);
+   await read();
+   await mode('assist');
+   await click('.reveal-line');
+   await p.waitForFunction(()=>document.querySelector('.cn')?.textContent.includes('本地译文'));
+   await click('.reveal-line');
+   const firstSentence=await loc('.en').first().textContent();
+   const countBeforeNotes=requests.length;
+   await click('.sentence-star');
+   assert.ok(await loc('.cn').first().isHidden());
+   assert.equal(await loc('.sentence-star').first().getAttribute('aria-pressed'),'true');
+   await click('.en .word');await p.waitForFunction(()=>document.querySelector('#gloss').textContent.includes('学生'));
+   await click('#save-word');
+   assert.equal(await loc('#save-word').getAttribute('aria-pressed'),'true');
+   assert.equal(await loc('#fav-count').textContent(),'3');
+   assert.equal(requests.length,countBeforeNotes);
+   await click('#close-def');await home();
+   const chooseType=type=>click('#fav-kinds [data-kind='+type+']');
+   const selectGroup=value=>loc('#fav-group').selectOption(value);
+   const groups={};
+   await click('#open-favorites');
+   for(const type of ['article','word','sentence']){
+     await chooseType(type);
+     assert.equal(await loc('.saved-row').count(),1);
+     if(type==='word') assert.match(await loc('.saved-gloss').innerText(),/学生/);
+     if(type==='sentence') {
+       assert.equal(await loc('.saved-content .story-title').innerText(),firstSentence);
+       assert.match(await loc('.saved-gloss').innerText(),/本地译文/);
+     }
+     assert.equal(await loc('#fav-group option').count(),2);
+     await click('#group-create');await loc('#group-name').fill('  ');await click('#group-ok');
+     await loc('#fav-error').waitFor();
+     await loc('#group-name').fill('本周精读');await click('#group-ok');
+     groups[type]=await loc('#fav-group').inputValue();
+     assert.ok(await loc('#fav-empty').isVisible());
+     await click('#group-create');await loc('#group-name').fill('本周精读');await click('#group-ok');
+     assert.match(await loc('#fav-error').innerText(),/同名/);
+     await click('#group-cancel');
+     await selectGroup('*');await loc('.move-fav').selectOption(groups[type]);
+     await selectGroup('');assert.equal(await loc('.saved-row').count(),0);
+     await selectGroup(groups[type]);assert.equal(await loc('.saved-row').count(),1);
+     await click('#group-rename');await loc('#group-name').fill('我的 '+type);await loc('#group-name').press('Enter');
+     assert.equal(await loc('#fav-group option:checked').innerText(),'我的 '+type);
+     await p.setViewportSize({width:320,height:695});
+     assert.ok(await loc('#favorites').evaluate(d=>d.scrollWidth<=d.clientWidth+1),'narrow favorites '+type);
+     await p.setViewportSize({width:1280,height:820});
+   }
+   assert.equal(new Set(Object.values(groups)).size,3);
+   await click('#favorites .x');
+   await p.reload();await ready();assert.equal(await loc('#fav-count').textContent(),'3');
+   await click('#open-favorites');
+   for (const type of ['article','word','sentence']){
+     await chooseType(type);
+     await selectGroup(groups[type]);
+     assert.equal(await loc('.saved-row').count(),1);
+     assert.equal(await loc('#fav-group option:checked').innerText(),'我的 '+type);
+     await click('#group-delete');await click('#group-cancel');
+     assert.equal(await loc('#fav-group option').count(),3);
+     await click('#group-delete');await click('#group-ok');
+     await selectGroup('');assert.equal(await loc('.saved-row').count(),1);
+     await click('#fav-list .star');assert.equal(await loc('.saved-row').count(),0);
+   }
+   await click('#favorites .x');await noStorage();
+   console.log('PASS word/meaning and sentence saves, legacy articles, three group types, rename, move, delete, reload and narrow layout');
    if(errors.length) console.log('Page errors',errors);
    assert.deepEqual(errors,[]);
  } finally {await ctx.close();}

@@ -1,5 +1,5 @@
 import {initDownload} from './lib/download.mjs';
-import {initFavorites,readerStar,restoreFavorites} from './lib/favorites.mjs';
+import {initFavorites,readerStar,restoreFavorites,sentenceStar,wordStar} from './lib/favorites.mjs';
 import { $, el, icon } from './lib/dom.mjs';
 import { initCatalog } from './lib/catalog.mjs';
 import { loadBody, sources } from './lib/sources.mjs';
@@ -48,6 +48,7 @@ function closeWord() {
   wordRequest=null;
   selectedWord?.classList.remove('selected-word');
   selectedWord=null;
+  wordStar(null);
   $('definition').hidden=true;
   $('term').textContent=$('gloss').textContent=$('basis').textContent='';
 }
@@ -165,7 +166,10 @@ function sentenceNode(s,n) {
   reveal.setAttribute('aria-controls',cn.id);
   reveal.append(icon('down'));
   setReveal(reveal,false);
-  pair.append(el('span','line-no',String(n+1).padStart(2,'0')),en,reveal,cn);
+  const margin=el('div','sentence-margin');
+  const r=reader;
+  margin.append(el('span','line-no',String(n+1).padStart(2,'0')),sentenceStar(s,()=>r.answers.get(n)));
+  pair.append(margin,en,reveal,cn);
   return pair;
 }
 function renderArticle() {
@@ -176,7 +180,7 @@ function renderArticle() {
   const wordsInArticle=countWords(lines.join(' '));
   catalog.measured(reader.item,wordsInArticle);
   const meta=[author,wordsInArticle+' 词',lines.length+' 句','点击英文单词查释义'].filter(Boolean);
-  $('stats').textContent=meta.join('   ·   ');
+  $('stats').replaceChildren(...meta.map((part,i)=>el('span',null,(i?'   ·   ':'')+part)));
   const fragment=document.createDocumentFragment();
   lines.forEach((line,i)=>fragment.append(sentenceNode(line,i)));
   $('pairs').replaceChildren(fragment);
@@ -332,6 +336,7 @@ async function define(word) {
   word.classList.add('selected-word');
   $('definition').hidden=false;
   $('retry-word').hidden=true;
+  wordStar(term);
   $('term').textContent=term;$('gloss').textContent='查询中…';
   placeWord();
   const dict=await dictionary;
@@ -355,9 +360,12 @@ async function define(word) {
       $('retry-word').hidden=false;
     }
   }
+  if (signal.aborted) return;
+  wordStar(term,$('basis').textContent ? $('gloss').textContent : '');
   placeWord();
 }
 $('headline').onclick=$('pairs').onclick=e=>{
+  if (e.target.closest('.sentence-star')) return;
   const reveal=e.target.closest('.reveal-line');
   if (!reveal && window.getSelection()?.toString()) return;
   const word=e.target.closest('.word');

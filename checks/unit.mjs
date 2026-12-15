@@ -180,15 +180,32 @@ test('toolbar uses icon-only actions and one native radio group for three readin
  assert.doesNotMatch(markup,/id="toggle"/);
 });
 
-test('ReadAfar 1.0.0 identity and Word fallback for self-supplied English',async()=>{
+test('ReadAfar 1.1.0 identity and Word fallback for self-supplied English',async()=>{
  assert.deepEqual([json.name,json.short_name,json.action.default_title,json.version],
-   ['ReadAfar','ReadAfar','ReadAfar','1.0.0']);
+   ['ReadAfar','ReadAfar','ReadAfar','1.1.0']);
  const markup=read(base+'index.html');
  assert.match(markup,/<title>ReadAfar<\/title>/);
  assert.match(markup,/拾一页文字，见一方世界/);
  assert.match(markup,/做「ReadAfar」的时候/);
- assert.match(read(base+'安装与使用.html'),/ReadAfar-v1\.0\.0\.zip/);
+ assert.match(read(base+'安装与使用.html'),/ReadAfar-v1\.1\.0\.zip/);
  const sample={title:'Reading notes',lines:['This is an example.']};
  assert.equal(wordName(sample,false),'ReadAfar - Reading notes - 英文.docx');
  assert.ok((await makeWord(sample).text()).includes('>ReadAfar</w:t>'));
+});
+
+const {unpack,groupName}=await import(base+'lib/favorites.mjs');
+test('old article list remains readable and extra data is not persisted',()=>{
+ const old={source:'guardian',url:'https://www.theguardian.com/education/example',day:'2025-03-12',title:'Example',body:'Not stored'};
+ const db=unpack('article',JSON.stringify([old]));
+ assert.equal(db.items.size,1);
+ assert.deepEqual(Object.keys(db.items.get(old.url)).sort(),['day','source','title','url']);
+ assert.equal(db.groups.size,0);
+ assert.throws(()=>unpack('article','{'));
+});
+test('group names are trimmed, distinct within type, and cannot use reserved labels',()=>{
+ const groups=new Map([['id','Test']]);
+ for(const s of ['','  ','未分组','全部分组',' test ','x'.repeat(33)])assert.throws(()=>groupName(s,groups));
+ assert.equal(groupName('  New    Group  ',groups),'New Group');
+ assert.equal(groupName('Test',groups,'id'),'Test');
+ assert.equal(unpack('word','[{"text":"Word"},{"text":"word"}]').items.size,1);
 });

@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "ReadAfar",
   "short_name": "ReadAfar",
-  "description": "按日期、外刊、主题和英文词数筛选文章。可选纯英文、逐句辅助或中英对照，支持点击查词、星标收藏，可下载英文或双语 Word 文档。六种主题配色，支持日夜切换。",
-  "version": "1.0.0",
+  "description": "按日期、外刊、主题和英文词数筛选文章。可选纯英文、逐句辅助或中英对照，支持点击查词及文章、单词、句子分组收藏，可下载英文或双语 Word 文档。六种主题配色，支持日夜切换。",
+  "version": "1.1.0",
   "icons": {
     "16": "assets/icon16.png",
     "32": "assets/icon32.png",

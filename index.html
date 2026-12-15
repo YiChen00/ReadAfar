@@ -130,8 +130,8 @@
         <button id="length-stop" hidden>停止统计</button>
         <button id="length-clear">清除词数限制</button>
       </div>
-      <div id="index-status" role="status" aria-live="polite"></div>
       <ol id="stories"></ol>
+      <div id="index-status" role="status" aria-live="polite"></div>
       <section id="empty" hidden>
         <svg aria-hidden="true" class="ico"><use href="#i-book"/></svg><h2 id="empty-title"></h2><p id="empty-tip"></p>
         <div class="center"><button class="btn primary" id="recover"></button><button class="btn" id="paste-empty"><svg aria-hidden="true" class="ico"><use href="#i-paste"/></svg><span>粘贴英文</span></button></div>
@@ -182,9 +182,10 @@
     <div id="reader-end" hidden><button id="back-bottom" class="btn"><svg aria-hidden="true" class="ico"><use href="#i-back"/></svg>返回目录</button></div>
   </article>
 </main>
-<footer class="wrap footer"><span><em>ReadAfar</em></span><span>按需读取原文 · 插件不保存正文</span></footer>
+<footer class="wrap footer"><span><em>ReadAfar</em></span><span>按需读取原文 · 不保存文章全文</span></footer>
 <div id="definition" role="region" aria-label="英文词义" hidden>
   <button class="iconbtn" id="close-def" aria-label="关闭释义"><svg aria-hidden="true" class="ico"><use href="#i-close"/></svg></button>
+  <button id="save-word" class="star" type="button" title="收藏单词" aria-label="收藏单词" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-favorite"/></svg></button>
   <strong lang="en" id="term"></strong><div id="gloss"></div>
   <div class="word-foot"><span id="basis"></span><button id="retry-word" hidden>选择翻译方式</button></div>
 </div>
@@ -225,9 +226,26 @@
 <dialog id="favorites" aria-labelledby="fav-title">
   <button data-close class="iconbtn x" aria-label="关闭"><svg aria-hidden="true" class="ico"><use href="#i-close"/></svg></button>
   <h2 id="fav-title">我的收藏</h2>
-  <p class="sub">收藏仅保留标题、日期、来源和链接。点击下载图标可将文章保存为 Word 文档。</p>
+  <div id="fav-kinds" role="group" aria-label="收藏类型">
+    <button data-kind="article" aria-pressed="true">文章<span></span></button>
+    <button data-kind="word" aria-pressed="false">单词<span></span></button>
+    <button data-kind="sentence" aria-pressed="false">句子<span></span></button>
+  </div>
+  <div class="fav-tools">
+    <select id="fav-group" aria-label="筛选收藏分组"></select>
+    <button id="group-create">＋ 新建分组</button>
+    <button id="group-rename" hidden>重命名</button>
+    <button id="group-delete" hidden>删除分组</button>
+  </div>
+  <form id="group-form" hidden>
+    <input id="group-name" aria-label="分组名称" placeholder="输入分组名称" maxlength="32" autocomplete="off">
+    <span id="delete-hint" hidden></span>
+    <button type="submit" id="group-ok" class="btn primary">保存</button>
+    <button type="button" id="group-cancel">取消</button>
+  </form>
+  <div id="fav-error" role="alert"></div>
   <ol id="fav-list"></ol>
-  <div id="fav-empty"><svg class="ico" aria-hidden="true"><use href="#i-favorite"/></svg><p>点击文章旁的五角星，即可在这里找到它。</p></div>
+  <div id="fav-empty"><svg class="ico" aria-hidden="true"><use href="#i-favorite"/></svg><p></p></div>
 </dialog>
 <dialog id="download" aria-labelledby="download-heading">
   <h2 id="download-heading">下载 Word 文档</h2>
@@ -274,7 +292,7 @@
   <p>从 21 家外刊的公开目录和订阅中筛选教育、社会、科学、心理、商业等题材，优先展示解释性报道。</p>
   <p>在「更多外刊」中按来源筛选。日期以原刊标注或当地发布日期为准。标有「近期」的来源只在最近 30 天内查询，实际可查天数取决于订阅长度。目录不代表原刊当日全部文章。</p>
   <p>「词数不限」可设置英文词数范围。优先使用原刊标注的词数，阅读或勾选统计后按提取到的英文正文重新计数。无法确认词数的文章不会混入筛选结果。</p>
-  <p>仅在点选标题、勾选文章统计词数或确认下载后访问文章页。部分文章需要订阅或登录，可点「原刊」查看。插件在本机保存界面明暗和主题配色，以及你主动收藏的标题、来源、日期与链接。不保存正文、译文和查词记录。查词优先用本地词表，在线翻译需主动开启。</p>
+  <p>仅在点选标题、勾选文章统计词数或确认下载后访问文章页。部分文章需要订阅或登录，可点「原刊」查看。插件在本机保存界面明暗和主题配色，以及你创建的分组和主动收藏的内容。文章仅保留标题、来源、日期与链接。单词和句子保留所选英文及收藏时已有的释义或译文。不会自动保存文章全文或查询历史。查词优先用本地词表，在线翻译需主动开启。</p>
   <p>词表经整理自 <a href="https://github.com/KyleBing/english-vocabulary" target="_blank" rel="noreferrer noopener">KyleBing / english-vocabulary ↗</a>，共 14,588 项。<a href="CREDITS.txt" target="_blank" rel="noopener">许可与署名</a></p>
   <div class="dialog-actions"><button class="btn primary" data-close>知道了</button></div>
 </dialog>
