@@ -43,7 +43,7 @@ const run=async()=>{
      if (offline) return route.abort();
      if (url.hostname==='api.github.com' && routePath==='/repos/YiChen00/ReadAfar/releases/latest') {
        return route.fulfill({headers:{'access-control-allow-origin':'*'},json:{
-         tag_name:'v1.2.0',draft:false,prerelease:false,assets:[],body:''
+         tag_name:'v1.2.1',draft:false,prerelease:false,assets:[],body:''
        }});
      }
      if (routePath.startsWith('/sitemap/')) {
@@ -175,12 +175,12 @@ const run=async()=>{
    await ready();
    const manifest=await p.evaluate(()=>chrome.runtime.getManifest());
    assert.deepEqual([manifest.name,manifest.short_name,manifest.action.default_title,manifest.version],
-     ['ReadAfar','ReadAfar','ReadAfar','1.2.0']);
+     ['ReadAfar','ReadAfar','ReadAfar','1.2.1']);
    assert.equal(await p.title(),'ReadAfar');
    assert.equal(await loc('.brand').innerText(),'ReadAfar');
    assert.equal(await loc('.footer>span').first().innerText(),'ReadAfar');
    assert.equal(await loc('.brand em').evaluate(el=>getComputedStyle(el).fontStyle),'italic');
-   console.log('PASS ReadAfar 1.2.0 installed, including tab title, wordmark, and toolbar name');
+   console.log('PASS ReadAfar 1.2.1 installed, including tab title, wordmark, and toolbar name');
    await checkPalette('editorial');
    await snap('home');assert.ok((await contrast())>7);
    const supportButton='#settings + #support-toggle';
