@@ -18,9 +18,11 @@ test('narrow manifest, no storage or browsing history permissions',()=>{
  assert.deepEqual(new Set(json.host_permissions),declared);
  assert.equal(json.host_permissions.some(host=>host.includes('*.')),false);
  for(const site of declared)assert.ok(json.content_security_policy.extension_pages.includes(site.slice(0,-2)));
- assert.equal(json.optional_host_permissions.length,2);
- const github=json.content_security_policy.extension_pages.split(/\s+/).filter(v=>v.includes('github.com'));
- assert.deepEqual(github,['https://api.github.com/repos/YiChen00/ReadAfar/releases/latest']);
+ assert.deepEqual(json.optional_host_permissions,['https://api.mymemory.translated.net/*',
+   'https://api.cognitive.microsofttranslator.com/*','https://api.github.com/*','https://release-assets.githubusercontent.com/*']);
+ const github=json.content_security_policy.extension_pages.split(/\s+/).filter(v=>v.includes('github'));
+ assert.deepEqual(github,['https://api.github.com/repos/YiChen00/ReadAfar/releases/latest',
+   'https://api.github.com/repos/YiChen00/ReadAfar/releases/assets/','https://release-assets.githubusercontent.com']);
  assert.equal(json.permissions,undefined);
  assert.equal(json.content_scripts,undefined);
  for(const i of Object.values(json.icons))assert.ok(fs.statSync(new URL(base+i,import.meta.url)).size>180);
@@ -182,9 +184,9 @@ test('toolbar uses icon-only actions and one native radio group for three readin
  assert.doesNotMatch(markup,/id="toggle"/);
 });
 
-test('ReadAfar 1.2.0 identity and Word fallback for self-supplied English',async()=>{
+test('ReadAfar 1.2.1 identity and Word fallback for self-supplied English',async()=>{
  assert.deepEqual([json.name,json.short_name,json.action.default_title,json.version],
-   ['ReadAfar','ReadAfar','ReadAfar','1.2.0']);
+   ['ReadAfar','ReadAfar','ReadAfar','1.2.1']);
  const markup=read(base+'index.html');
  assert.match(markup,/<title>ReadAfar<\/title>/);
  assert.match(markup,/拾一页文字，见一方世界/);

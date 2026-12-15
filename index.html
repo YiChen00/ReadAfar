@@ -91,6 +91,7 @@
   </div>
 </section>
 <main class="wrap" id="shelf">
+  <div id="install-notice" role="status" hidden><span></span><button type="button"></button></div>
   <section class="mast">
     <div class="mast-copy">
       <p class="kicker"><span aria-hidden="true"></span>拾一页文字，见一方世界</p>
@@ -293,6 +294,11 @@
     <button class="btn" id="check-now"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>检查更新</button>
   </div>
   <p id="check-result" role="status"></p>
+  <div id="repair" hidden>
+    <p>上次更新尚未完成。请保留原文件夹，恢复后再更新。</p>
+    <button id="repair-install" class="btn">恢复原版本</button>
+    <p id="repair-status" role="status"></p>
+  </div>
   <div id="new-release" hidden>
     <h3 id="release-heading"></h3>
     <div id="release-notes" tabindex="0" role="region" aria-label="更新说明"></div>
@@ -311,17 +317,30 @@
 </dialog>
 <dialog id="install-update" aria-labelledby="install-heading">
   <button data-close class="iconbtn x" aria-label="关闭"><svg aria-hidden="true" class="ico"><use href="#i-close"/></svg></button>
-  <h2 id="install-heading">下载并更新</h2>
-  <p class="sub">下载后需要手动替换文件。请保留现有扩展和原文件夹。</p>
-  <ol class="install-steps">
-    <li>建议先<button id="backup-first">导出收藏</button>，确认备份已保存。<small id="backup-result" role="status"></small></li>
-    <li>下载并解压 <b id="package-name"></b>。把包含 <code>manifest.json</code> 的这一层文件和文件夹一起复制到原扩展目录，替换同名文件。</li>
-    <li>打开 <code>edge://extensions/</code>，在 ReadAfar 上点击「重新加载」，再打开插件核对版本。</li>
-  </ol>
+  <h2 id="install-heading">更新 ReadAfar</h2>
+  <div id="automatic">
+    <p class="sub">将自动备份收藏、分组和设置，校验并替换原文件，然后重新打开 ReadAfar。无需卸载。</p>
+    <div class="install-folder">
+      <b id="folder-name">选择原安装文件夹</b>
+      <button id="change-folder" type="button" hidden>重新选择</button>
+      <small id="folder-tip">选择 Edge 加载时使用的文件夹，里面应直接包含 manifest.json。</small>
+    </div>
+    <small>更新会结束当前阅读。请先保存临时内容，关闭其他 ReadAfar 标签页。首次使用需允许文件夹读写和 GitHub 下载。</small>
+  </div>
+  <p id="install-status" role="status" aria-live="polite"></p>
   <div class="dialog-actions">
     <button class="btn" data-close>返回</button>
-    <a class="btn primary" id="download-update" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>确认下载 ZIP</a>
+    <button class="btn primary" id="auto-install" type="button" disabled>选择安装文件夹</button>
   </div>
+  <details id="manual-install">
+    <summary>手动更新</summary>
+    <ol class="install-steps">
+      <li>可先<button id="backup-first">导出收藏</button>，另存一份备份。<small id="backup-result" role="status"></small></li>
+      <li>下载并解压 <b id="package-name"></b>。将 manifest.json 和同层文件、文件夹一起覆盖至原扩展目录，不要卸载。</li>
+      <li>在原配置的 <code>edge://extensions/</code> 中重新加载 ReadAfar。</li>
+    </ol>
+    <a class="btn" id="download-update" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>确认下载 ZIP</a>
+  </details>
 </dialog>
 <dialog id="backup" aria-labelledby="backup-heading">
   <button data-close class="iconbtn x" aria-label="关闭"><svg aria-hidden="true" class="ico"><use href="#i-close"/></svg></button>
@@ -333,6 +352,7 @@
     <input id="backup-file" type="file" accept=".json,application/json" hidden>
   </div>
   <p id="backup-status" role="status"></p>
+  <button id="previous-backup" type="button" hidden>导出上次更新前的收藏备份</button>
   <div id="restore-preview" hidden>
     <b id="restore-counts"></b>
     <small>同名分组合并，重复条目保留本机内容和分组。你现有的收藏会保留。</small>

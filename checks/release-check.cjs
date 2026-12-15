@@ -57,7 +57,7 @@ const run=async()=>{
     await click('#settings');
     await capture('settings','#config');
     await click('#show-updates');
-    assert.equal(await loc('#installed-version').innerText(),'v1.2.0');
+    assert.equal(await loc('#installed-version').innerText(),'v1.2.1');
     assert.equal(await loc('#release-heading').innerText(),'ReadAfar v1.3.0');
     await capture('release','#updates');
     const noOverflow=async selector=>assert.ok(await loc(selector).evaluate(e=>e.scrollWidth<=e.clientWidth+1),selector);
@@ -112,7 +112,7 @@ const run=async()=>{
     await check();
     assert.match(await loc('#check-result').innerText(),/限制/);
     assert.equal(await loc('#release-heading').innerText(),'ReadAfar v1.4.0');
-    status=200;api=release('1.2.0');await check();
+    status=200;api=release('1.2.1');await check();
     assert.match(await loc('#check-result').innerText(),/已是最新/);
     assert.equal(await loc('#new-release').isVisible(),false);
     await click('#auto-check');

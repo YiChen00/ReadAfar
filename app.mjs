@@ -1,6 +1,7 @@
 import {initDownload} from './lib/download.mjs';
 import {initBackup} from './lib/backup.mjs';
 import {initUpdates} from './lib/updates.mjs';
+import {checkInstalled} from './lib/installer.mjs';
 import {initFavorites,readerStar,restoreFavorites,sentenceStar,wordStar} from './lib/favorites.mjs';
 import { $, el, icon } from './lib/dom.mjs';
 import { initCatalog } from './lib/catalog.mjs';
@@ -15,11 +16,13 @@ let size=1;
 const readingMode=()=>$('reading-modes').querySelector('input:checked').value;
 let engine={mode:'edge'}, device, initializing, reader=null, translation, wordRequest, selectedWord;
 let restoreY=0, previousFocus, engineVersion=0;
+const receipt=await checkInstalled().catch(()=>({incomplete:true,text:'暂时无法核对上次更新。请保留原目录，在版本更新中检查备份。'}));
+if (receipt?.restored) window.dispatchEvent(new StorageEvent('storage',{key:null}));
 const openDownload=initDownload({getReader:()=>reader,getEngine:()=>engine,settings});
 initFavorites(openReader,openDownload);
 const catalog=initCatalog(openReader);
 initBackup();
-initUpdates();
+initUpdates(receipt);
 const support=$('reader-support'), supportButton=$('support-toggle');
 let beforeSupport=0;
 function foldSupport(returnToReading=true) {

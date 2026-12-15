@@ -777,6 +777,17 @@ html[data-theme=night] .star[aria-pressed=true] .ico,html[data-theme=night] #ope
 .install-steps li::marker{font-weight:650;color:var(--brand)}
 #backup-first{font-size:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 3px}
 #backup-result:empty,#backup-status:empty{display:none}
+#install-notice,.install-folder{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;background:var(--soft);color:var(--ink);border-radius:9px;padding:12px 15px;font-size:14px;line-height:1.6}
+#install-notice{margin-top:14px}
+.install-folder{margin:0 0 12px}
+.install-folder small{flex-basis:100%;margin:0}
+#install-notice button,#change-folder,#previous-backup,#manual-install summary{color:var(--brand);font-size:13px;font-weight:550;cursor:pointer}
+#previous-backup{margin-top:12px}
+#manual-install{padding-top:14px;border-top:1px solid var(--line);margin-top:19px}
+#install-status,#repair-status{font-size:13px;line-height:1.65;color:var(--brand)}
+#install-status:empty,#repair-status:empty{display:none}
+#repair .btn{margin-top:10px}
+#install-update[aria-busy=true] #manual-install{display:none}
 #restore-preview{border-top:1px solid var(--line);margin-top:15px;padding-top:15px;font-size:14px;line-height:1.8}
 #restore-counts{color:var(--brand)}
 @media(max-width:440px){
