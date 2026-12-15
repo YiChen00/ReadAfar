@@ -6,23 +6,28 @@
 <title>ReadAfar · Edge 安装与使用</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#171717;background:#fafaf8;font:16px/1.85 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}main{max-width:870px;width:90%;margin:42px auto 85px}header{display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:2px solid #171717}header img{width:76px}h1,h2,h3,p{margin:0}i{font:italic 38px/1.2 Georgia,"Times New Roman",serif;color:#a62932;letter-spacing:-.025em}h1{font:700 36px/1.5 Georgia,"Songti SC",SimSun,serif;letter-spacing:.03em;margin-top:8px}h2{font-size:21px;margin:25px 0 12px}small{font-weight:bold;color:#a62932;font-size:12px;letter-spacing:.16em}section{padding-bottom:23px;border-bottom:1px solid #e3e0dc}ol{padding-left:1.4em}li{padding:3px 0 3px 7px}li::marker{color:#a62932;font-weight:600}a{color:#a62932;text-underline-offset:4px}p+p{margin-top:10px}p{color:#262626}code{color:#84232a;background:#f5e5e5;padding:3px 6px;border-radius:4px;font:15px Consolas,monospace;overflow-wrap:anywhere}.note{background:#f8efef;padding:12px 17px;border-left:3px solid #a62932;margin-top:13px}b{color:#171717}table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}td,th{padding:11px 9px;vertical-align:top;border-bottom:1px solid #e3e0dc}th{background:#f0f0ed;font-weight:600}td:first-child{width:24%;font-weight:600}details{padding:16px 0}summary{font-weight:600;cursor:pointer}details p{font-size:14px;margin-top:12px}footer{font-size:13px;margin-top:22px;color:#5f5f5f}@media(max-width:600px){header img{width:60px;height:60px}body{font-size:15px}h1{font-size:26px}i{font-size:30px}table{font-size:14px}}@media print{body{font-size:11pt}main{margin:0 auto;width:100%}section{break-inside:avoid}}
+.version-alert{margin:20px 0 8px;padding:13px 17px;border-left:4px solid #a34613;background:#fff2de;color:#742c07;font-size:17px;line-height:1.6;border-radius:3px}
 </style>
 </head>
 <body>
 <main>
-<header><div><small>EDGE · v1.2.0</small><h1><i>ReadAfar</i></h1><p>每日外刊精读 · 安装与使用</p></div><img src="assets/icon128.png" width="76" height="76" alt=""></header>
+<header><div><small>EDGE · v1.2.1</small><h1><i>ReadAfar</i></h1><p>每日外刊精读 · 安装与使用</p></div><img src="assets/icon128.png" width="76" height="76" alt=""></header>
+<p class="version-alert"><strong>v1.2.1 · 请务必下载该版本或更新的版本</strong></p>
 <section>
 <h2>安装或更新</h2>
-<p class="note"><b>已安装的读者请原地更新。</b>　v1.1.0 及更早版本需先从<a href="https://github.com/YiChen00/ReadAfar/releases/latest" rel="noreferrer">发行页</a>手动下载。结束当前阅读，解压后将 <code>manifest.json</code> 及同一层的文件、文件夹一起复制到原扩展目录，替换同名文件。在原 Edge 配置中打开 <code>edge://extensions/</code>，找到 ReadAfar 并点「重新加载」。请勿先卸载或换路径，以免原收藏无法读取。</p>
+<p class="note"><b>已有收藏，请保留原安装目录。</b>　已发布的 v1.2.0 及更早版本需手动过渡一次。从<a href="https://github.com/YiChen00/ReadAfar/releases/latest" rel="noreferrer">发行页</a>下载带自动覆盖功能的完整安装包，结束阅读，解压后将 <code>manifest.json</code> 及同层文件、文件夹复制到原扩展目录，替换同名文件。在原 Edge 配置中打开 <code>edge://extensions/</code>，找到 ReadAfar 并点「重新加载」。请勿卸载或换路径。已经拥有「选择安装文件夹」功能的读者按下方说明操作。</p>
 <ol>
-<li>首次安装时，请将 <code>ReadAfar-v1.2.0.zip</code> 完整解压到准备长期保留的文件夹。</li>
+<li>首次安装时，请将 <code>ReadAfar-v1.2.1.zip</code> 或更新版本的完整安装包解压到准备长期保留的文件夹。</li>
 <li>在桌面版 Edge 地址栏输入 <code>edge://extensions/</code>，打开「开发人员模式」。</li>
 <li>点「加载解压缩的扩展」，选择<b>直接包含 manifest.json 的文件夹</b>。此版本的清单放在压缩包最外层。</li>
 <li>点击浏览器扩展菜单里的「ReadAfar」打开外刊首页。可将图标固定到工具栏。浏览器原有的首页和新标签页设置保持不变。</li>
 </ol>
-<h2>版本提醒与收藏备份</h2>
+<h2>自动覆盖与收藏备份</h2>
 <p>从 v1.2.0 开始，首页的新版提示和设置齿轮的红点会提醒你有新版可用。点「阅读设置 → 版本更新」可手动检查或关闭自动检查。「稍后提醒」延后 24 小时，「跳过此版本」只隐藏这次提醒。手动检查仍能看到该版本。</p>
-<p>点「立即更新」查看安装步骤，可先导出收藏，再点「确认下载 ZIP」。文件下载后，按上方说明手动覆盖原目录并重新加载。若 GitHub 暂时无法连接，请稍后重试，阅读不受影响。</p>
+<p><b>首次使用。</b> 保存临时粘贴的文本，关闭其他 ReadAfar 标签页。点「立即更新 → 选择安装文件夹」，选择 Edge 正在使用的原目录，允许读写。点「确认更新」，按提示授权访问 GitHub 下载服务。以后可复用已授权的文件夹，若 Edge 再次询问，请重新授权。</p>
+<p><b>等待重新打开。</b> 插件会核对版本和安装包，自动备份收藏、分组、主题和更新偏好，覆盖原文件并重新加载。无需手动导出。更新会结束本次阅读，临时文本、未收藏的译文和临时密钥会随页面关闭而清除。</p>
+<p><b>意外中断。</b> 若写入失败，插件会尝试还原原文件。若出现「查看恢复选项」，点击后选「恢复原版本」并选择原目录。若浏览器限制写入，可展开「手动更新」，按页面上方的原地更新步骤操作。校验失败或检测到本地修改时，请先核对安装包和文件，保留原目录。</p>
+<p><b>更新前的备份。</b> 最近一次更新前的收藏保存在当前 Edge 配置，可在「备份与恢复」中单独导出。卸载、换电脑或删除浏览器配置前，请先将收藏导出到其他位置。</p>
 <p>打开「我的收藏 → 备份与恢复」，点「导出收藏」保存 JSON 文件。备份包含文章链接、单词、句子、已有释义和译文及各自的分组，请妥善保存。恢复时点「导入备份」，核对数量后点「确认合并」。同类同名分组会合并，重复条目保留本机记录。</p>
 </section>
 <section>
@@ -60,7 +65,7 @@
 </section>
 <section>
 <h2>隐私与可用范围</h2>
-<p>自动检查默认开启，每天首次打开时检查，页面持续可见期间每 12 小时检查一次。关闭页面后不再轮询。检查仅请求 GitHub 的公开发行信息，不会发送收藏、文章或翻译密钥。本机保存检查时间、最近的版本摘要和提醒偏好。收藏备份仅在本机生成和导入。</p>
+<p>自动检查默认开启，每天首次打开时检查，页面持续可见期间每 12 小时检查一次。关闭页面后不再轮询。检查只请求 GitHub 的公开发行信息。确认更新后，插件从 api.github.com 及 release-assets.githubusercontent.com 下载并核验安装包，不会上传收藏、正文或密钥。检查记录、提醒偏好、已授权的文件夹信息和更新前备份保存在本机。</p>
 <p>本机保存显示模式、配色、分组和你主动收藏的内容。文章只保留标题、来源、发布日期与原文链接，重新阅读需要联网。收藏单词或句子会保存所选英文以及收藏时已有的释义或译文，不会额外请求翻译。取消收藏会删除该条记录。下载的 .docx 由浏览器单独保存在下载位置，取消收藏不会删除已下载的文件。其余正文、译文和查词结果仅在页面内存中处理。返回目录会清除当前正文和译文。网络请求使用不缓存模式并省略登录凭据。订阅源可能附带摘要或正文，扩展只提取目录字段。扩展不建立文章库、阅读历史或分析记录，不注入其他网页。随包的英汉词表可离线使用。</p>
 <p>外刊会收到目录和所选原文的请求。Edge 可能保留你授予的站点权限和下载的本机语言模型。浏览器、网络和在线服务可能各自记录访问。点击「原刊」会在独立标签页打开网站，适用正常浏览记录规则。</p>
 <p><b>目录为空或正文受限。</b> 检查网络与扩展的站点访问权限，展开错误详情，或换一天。来源改版、验证、订阅要求及地区限制都可能影响读取。插件不绕过登录或付费限制。可打开原刊查看，或使用「粘贴英文」阅读有权使用的文字。</p>
