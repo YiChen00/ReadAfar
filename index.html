@@ -94,7 +94,10 @@
   <section class="mast">
     <div class="mast-copy">
       <p class="kicker"><span aria-hidden="true"></span>拾一页文字，见一方世界</p>
-      <h1>每日外刊<span class="seal"></span></h1>
+      <div class="mast-title">
+        <h1>每日外刊<span class="seal"></span></h1>
+        <button type="button" id="update-badge" aria-haspopup="dialog" aria-controls="updates" hidden><span></span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+      </div>
       <div class="dateline">
         <button id="date-launch" aria-label="选择发布日期"><svg aria-hidden="true" class="ico"><use href="#i-cal"/></svg><span id="today-label"></span></button>
         <span class="day-actions">
@@ -225,7 +228,7 @@
 </dialog>
 <dialog id="favorites" aria-labelledby="fav-title">
   <button data-close class="iconbtn x" aria-label="关闭"><svg aria-hidden="true" class="ico"><use href="#i-close"/></svg></button>
-  <h2 id="fav-title">我的收藏</h2>
+  <div class="fav-heading"><h2 id="fav-title">我的收藏</h2><button id="fav-backup" aria-haspopup="dialog" aria-controls="backup">备份与恢复</button></div>
   <div id="fav-kinds" role="group" aria-label="收藏类型">
     <button data-kind="article" aria-pressed="true">文章<span></span></button>
     <button data-kind="word" aria-pressed="false">单词<span></span></button>
@@ -263,6 +266,10 @@
 <dialog id="config" aria-labelledby="config-title">
   <button data-close class="iconbtn x" aria-label="关闭"><svg aria-hidden="true" class="ico"><use href="#i-close"/></svg></button>
   <h2 id="config-title">阅读设置</h2>
+  <div class="manage-links">
+    <button id="show-updates" aria-haspopup="dialog" aria-controls="updates">版本更新 <span id="update-label"></span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+    <button id="show-backup" aria-haspopup="dialog" aria-controls="backup">收藏备份与恢复<svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+  </div>
   <p class="sub">翻译方式仅在此标签页内有效。离线查词始终可用。</p>
   <fieldset id="choices">
     <legend>中文翻译</legend>
@@ -277,6 +284,63 @@
   <div id="config-info"></div>
   <div role="status" id="config-result"></div>
   <div class="dialog-actions"><button class="btn" data-close>取消</button><button class="btn primary" id="apply">使用本机翻译</button></div>
+</dialog>
+<dialog id="updates" aria-labelledby="update-heading">
+  <button data-close class="iconbtn x" aria-label="关闭"><svg aria-hidden="true" class="ico"><use href="#i-close"/></svg></button>
+  <h2 id="update-heading">版本更新</h2>
+  <div class="version-line">
+    <span>当前版本 <b id="installed-version"></b></span>
+    <button class="btn" id="check-now"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>检查更新</button>
+  </div>
+  <p id="check-result" role="status"></p>
+  <div id="new-release" hidden>
+    <h3 id="release-heading"></h3>
+    <div id="release-notes" tabindex="0" role="region" aria-label="更新说明"></div>
+    <p id="asset-hint" hidden>暂未找到匹配的安装包，请稍后再试或前往发行页核对。</p>
+    <div class="dialog-actions">
+      <button type="button" id="skip-version">跳过此版本</button>
+      <button type="button" id="remind-later" class="btn" title="24 小时后提醒">稍后提醒</button>
+      <button type="button" id="start-update" class="btn primary">立即更新</button>
+    </div>
+  </div>
+  <div class="update-options">
+    <label><input type="checkbox" id="auto-check" checked>自动检查更新</label>
+    <a id="release-page" href="https://github.com/YiChen00/ReadAfar/releases/latest" target="_blank" rel="noopener noreferrer">GitHub 发行页 ↗</a>
+  </div>
+  <small>每天首次打开和页面持续可见期间每 12 小时，查询一次 GitHub 公开版本信息。检查更新不会发送收藏或正文。</small>
+</dialog>
+<dialog id="install-update" aria-labelledby="install-heading">
+  <button data-close class="iconbtn x" aria-label="关闭"><svg aria-hidden="true" class="ico"><use href="#i-close"/></svg></button>
+  <h2 id="install-heading">下载并更新</h2>
+  <p class="sub">下载后需要手动替换文件。请保留现有扩展和原文件夹。</p>
+  <ol class="install-steps">
+    <li>建议先<button id="backup-first">导出收藏</button>，确认备份已保存。<small id="backup-result" role="status"></small></li>
+    <li>下载并解压 <b id="package-name"></b>。把包含 <code>manifest.json</code> 的这一层文件和文件夹一起复制到原扩展目录，替换同名文件。</li>
+    <li>打开 <code>edge://extensions/</code>，在 ReadAfar 上点击「重新加载」，再打开插件核对版本。</li>
+  </ol>
+  <div class="dialog-actions">
+    <button class="btn" data-close>返回</button>
+    <a class="btn primary" id="download-update" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>确认下载 ZIP</a>
+  </div>
+</dialog>
+<dialog id="backup" aria-labelledby="backup-heading">
+  <button data-close class="iconbtn x" aria-label="关闭"><svg aria-hidden="true" class="ico"><use href="#i-close"/></svg></button>
+  <h2 id="backup-heading">收藏备份与恢复</h2>
+  <p class="sub">备份文章链接、单词、句子及分组，包含收藏时的释义和译文。文件仅在本机处理，请妥善保管。</p>
+  <div class="backup-actions">
+    <button id="export-backup" class="btn primary"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>导出收藏</button>
+    <button id="choose-backup" class="btn">导入备份</button>
+    <input id="backup-file" type="file" accept=".json,application/json" hidden>
+  </div>
+  <p id="backup-status" role="status"></p>
+  <div id="restore-preview" hidden>
+    <b id="restore-counts"></b>
+    <small>同名分组合并，重复条目保留本机内容和分组。你现有的收藏会保留。</small>
+    <div class="dialog-actions">
+      <button id="cancel-restore" class="btn">取消</button>
+      <button id="confirm-restore" class="btn primary">确认合并</button>
+    </div>
+  </div>
 </dialog>
 <dialog id="import" aria-labelledby="import-title">
   <button data-close class="iconbtn x" aria-label="关闭"><svg aria-hidden="true" class="ico"><use href="#i-close"/></svg></button>

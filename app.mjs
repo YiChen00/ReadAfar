@@ -1,4 +1,6 @@
 import {initDownload} from './lib/download.mjs';
+import {initBackup} from './lib/backup.mjs';
+import {initUpdates} from './lib/updates.mjs';
 import {initFavorites,readerStar,restoreFavorites,sentenceStar,wordStar} from './lib/favorites.mjs';
 import { $, el, icon } from './lib/dom.mjs';
 import { initCatalog } from './lib/catalog.mjs';
@@ -16,6 +18,8 @@ let restoreY=0, previousFocus, engineVersion=0;
 const openDownload=initDownload({getReader:()=>reader,getEngine:()=>engine,settings});
 initFavorites(openReader,openDownload);
 const catalog=initCatalog(openReader);
+initBackup();
+initUpdates();
 const support=$('reader-support'), supportButton=$('support-toggle');
 let beforeSupport=0;
 function foldSupport(returnToReading=true) {

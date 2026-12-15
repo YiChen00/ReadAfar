@@ -1,5 +1,5 @@
 // npm install --no-save playwright@1.62.1  |  node checks/edge-check.cjs
-// All archive, article, and translation responses are synthetic. No external requests.
+// Archive, article, release and translation responses are synthetic. No external requests.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const path=require('node:path');
@@ -41,6 +41,11 @@ const run=async()=>{
      const send=html=>route.fulfill({status:200,contentType:'text/html;charset=utf-8',body:html});
      const stop=type=>requests.push({type,routePath,href:req.url(),headers:req.headers()});
      if (offline) return route.abort();
+     if (url.hostname==='api.github.com' && routePath==='/repos/YiChen00/ReadAfar/releases/latest') {
+       return route.fulfill({headers:{'access-control-allow-origin':'*'},json:{
+         tag_name:'v1.2.0',draft:false,prerelease:false,assets:[],body:''
+       }});
+     }
      if (routePath.startsWith('/sitemap/')) {
        stop('index');return send('<h1>Daily</h1><a href="/2018/09/03/story.html">Wrong day science news article</a>');
      }
@@ -126,7 +131,7 @@ const run=async()=>{
      assert.ok(xml.includes('group 24') && !xml.includes('PRIVATE EXCERPT'));
      await loc('#download').waitFor({state:'hidden'});
    };
-   const noStorage=async()=>assert.deepEqual(await p.evaluate(async()=>[Object.keys(localStorage).filter(k=>!['folio.theme','folio.palette'].includes(k)).length,sessionStorage.length,(await indexedDB.databases()).length,(await caches.keys()).length]),[0,0,0,0]);
+   const noStorage=async()=>assert.deepEqual(await p.evaluate(async()=>[Object.keys(localStorage).filter(k=>!['folio.theme','folio.palette','readafar.updates'].includes(k)).length,sessionStorage.length,(await indexedDB.databases()).length,(await caches.keys()).length]),[0,0,0,0]);
    async function contrast(){
      return await p.evaluate(()=>{
        const luma=rgb=>rgb.match(/[0-9.]+/g).slice(0,3).map(s=>{
@@ -170,12 +175,12 @@ const run=async()=>{
    await ready();
    const manifest=await p.evaluate(()=>chrome.runtime.getManifest());
    assert.deepEqual([manifest.name,manifest.short_name,manifest.action.default_title,manifest.version],
-     ['ReadAfar','ReadAfar','ReadAfar','1.1.0']);
+     ['ReadAfar','ReadAfar','ReadAfar','1.2.0']);
    assert.equal(await p.title(),'ReadAfar');
    assert.equal(await loc('.brand').innerText(),'ReadAfar');
    assert.equal(await loc('.footer>span').first().innerText(),'ReadAfar');
    assert.equal(await loc('.brand em').evaluate(el=>getComputedStyle(el).fontStyle),'italic');
-   console.log('PASS ReadAfar 1.1.0 installed, including tab title, wordmark, and toolbar name');
+   console.log('PASS ReadAfar 1.2.0 installed, including tab title, wordmark, and toolbar name');
    await checkPalette('editorial');
    await snap('home');assert.ok((await contrast())>7);
    const supportButton='#settings + #support-toggle';
@@ -297,7 +302,7 @@ const run=async()=>{
    assert.equal(await loc('[data-length],[data-sample],#pager').count(),0);
    await click('[data-mode=night]');assert.ok((await contrast())>7);await snap('night');
    assert.equal(await loc('html').getAttribute('data-theme'),'night');
-   assert.deepEqual(await p.evaluate(()=>({...localStorage})),{'folio.theme':'night'});
+   assert.deepEqual(await p.evaluate(()=>{const data={...localStorage};delete data['readafar.updates'];return data;}),{'folio.theme':'night'});
    assert.equal(requests.length,jobs.length);
    assert.equal(await loc('html').getAttribute('data-palette'),'editorial');
    assert.ok((await loc('[data-mode],#palette-button').allTextContents()).every(s=>!s.trim()));

@@ -19,6 +19,8 @@ test('narrow manifest, no storage or browsing history permissions',()=>{
  assert.equal(json.host_permissions.some(host=>host.includes('*.')),false);
  for(const site of declared)assert.ok(json.content_security_policy.extension_pages.includes(site.slice(0,-2)));
  assert.equal(json.optional_host_permissions.length,2);
+ const github=json.content_security_policy.extension_pages.split(/\s+/).filter(v=>v.includes('github.com'));
+ assert.deepEqual(github,['https://api.github.com/repos/YiChen00/ReadAfar/releases/latest']);
  assert.equal(json.permissions,undefined);
  assert.equal(json.content_scripts,undefined);
  for(const i of Object.values(json.icons))assert.ok(fs.statSync(new URL(base+i,import.meta.url)).size>180);
@@ -180,14 +182,14 @@ test('toolbar uses icon-only actions and one native radio group for three readin
  assert.doesNotMatch(markup,/id="toggle"/);
 });
 
-test('ReadAfar 1.1.0 identity and Word fallback for self-supplied English',async()=>{
+test('ReadAfar 1.2.0 identity and Word fallback for self-supplied English',async()=>{
  assert.deepEqual([json.name,json.short_name,json.action.default_title,json.version],
-   ['ReadAfar','ReadAfar','ReadAfar','1.1.0']);
+   ['ReadAfar','ReadAfar','ReadAfar','1.2.0']);
  const markup=read(base+'index.html');
  assert.match(markup,/<title>ReadAfar<\/title>/);
  assert.match(markup,/拾一页文字，见一方世界/);
  assert.match(markup,/做「ReadAfar」的时候/);
- assert.match(read(base+'安装与使用.html'),/ReadAfar-v1\.1\.0\.zip/);
+ assert.ok(read(base+'安装与使用.html').includes('ReadAfar-v'+json.version+'.zip'));
  const sample={title:'Reading notes',lines:['This is an example.']};
  assert.equal(wordName(sample,false),'ReadAfar - Reading notes - 英文.docx');
  assert.ok((await makeWord(sample).text()).includes('>ReadAfar</w:t>'));

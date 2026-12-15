@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "ReadAfar",
   "short_name": "ReadAfar",
-  "description": "按日期、外刊、主题和英文词数筛选文章。可选纯英文、逐句辅助或中英对照，支持点击查词及文章、单词、句子分组收藏，可下载英文或双语 Word 文档。六种主题配色，支持日夜切换。",
-  "version": "1.1.0",
+  "description": "按日期、外刊、主题和英文词数筛选文章。可选纯英文、逐句辅助或中英对照，支持点击查词、文章与词句分组收藏、备份恢复、Word 导出和新版提醒。六种主题配色，支持日夜切换。",
+  "version": "1.2.0",
   "icons": {
     "16": "assets/icon16.png",
     "32": "assets/icon32.png",
@@ -56,6 +56,6 @@
     "https://api.cognitive.microsofttranslator.com/*"
   ],
   "content_security_policy": {
-    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self'; img-src 'self'; frame-src 'none'; connect-src 'self' https://www.theguardian.com https://www.livescience.com https://www.independent.co.uk https://www.the-independent.com https://theconversation.com https://www.psychologytoday.com https://www.sciencedaily.com https://www.bbc.com https://www.bbc.co.uk https://feeds.bbci.co.uk https://www.scientificamerican.com https://www.npr.org https://feeds.npr.org https://www.economist.com https://www.theatlantic.com https://qz.com https://hbr.org https://feeds.feedburner.com https://www.bps.org.uk https://www.popsci.com https://www.discovermagazine.com https://www.nytimes.com https://rss.nytimes.com https://www.science.org https://theweek.com https://www.forbes.com https://www.rd.com https://api.mymemory.translated.net https://api.cognitive.microsofttranslator.com"
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self'; img-src 'self'; frame-src 'none'; connect-src 'self' https://www.theguardian.com https://www.livescience.com https://www.independent.co.uk https://www.the-independent.com https://theconversation.com https://www.psychologytoday.com https://www.sciencedaily.com https://www.bbc.com https://www.bbc.co.uk https://feeds.bbci.co.uk https://www.scientificamerican.com https://www.npr.org https://feeds.npr.org https://www.economist.com https://www.theatlantic.com https://qz.com https://hbr.org https://feeds.feedburner.com https://www.bps.org.uk https://www.popsci.com https://www.discovermagazine.com https://www.nytimes.com https://rss.nytimes.com https://www.science.org https://theweek.com https://www.forbes.com https://www.rd.com https://api.mymemory.translated.net https://api.cognitive.microsofttranslator.com https://api.github.com/repos/YiChen00/ReadAfar/releases/latest"
   }
 }
