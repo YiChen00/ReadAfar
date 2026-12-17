@@ -1,7 +1,7 @@
 # ReadAfar · 每日外刊精读
 
 > [!IMPORTANT]
-> **v1.2.1 · 请务必下载该版本或更新的版本**
+> **v1.2.2 · 请务必下载该版本或更新的版本**
 >
 > [前往 GitHub 下载最新正式版](https://github.com/YiChen00/ReadAfar/releases/latest)。请在 **Assets** 中选择 `ReadAfar-v版本号.zip`。
 >
@@ -15,7 +15,13 @@ ReadAfar 是一款面向英语学习者的 Microsoft Edge 浏览器扩展，汇�
 
 适用于四六级、考研、雅思、托福备考及日常英文阅读。它不是考试机构官方题库，也不保证文章为考试真题。
 
-![Version](https://img.shields.io/badge/version-1.2.1-blue) ![Platform](https://img.shields.io/badge/platform-Microsoft%20Edge-0078D7) ![Manifest](https://img.shields.io/badge/Manifest-V3-green)
+![Version](https://img.shields.io/badge/version-1.2.2-blue) ![Platform](https://img.shields.io/badge/platform-Microsoft%20Edge-0078D7) ![Manifest](https://img.shields.io/badge/Manifest-V3-green)
+
+## v1.2.2 · 外刊目录和正文识别
+
+部分日期归档和订阅目录现在可以识别更多原刊直达链接。遇到临时网络故障或部分服务器错误，读取正文时会自动重试一次。
+
+阅读、统计词数和导出 Word 都使用同一份正文。插件会先定位所选文章，排除其他文章、图注、相关推荐和订阅提示，并保留插入区块后的正文。遇到无法确认的跳转或访问限制，请点「原刊」核对。登录、订阅、站点验证或网络限制仍可能影响读取。
 
 ## 更新方式
 
@@ -27,7 +33,7 @@ ReadAfar 是一款面向英语学习者的 Microsoft Edge 浏览器扩展，汇�
 
 ### 1. 下载安装包
 
-打开 [最新正式版](https://github.com/YiChen00/ReadAfar/releases/latest)，在 **Assets** 中下载与版本号一致的安装包，例如 `ReadAfar-v1.2.1.zip`。
+打开 [最新正式版](https://github.com/YiChen00/ReadAfar/releases/latest)，在 **Assets** 中下载与版本号一致的安装包，例如 `ReadAfar-v1.2.2.zip`。
 
 首次安装请选择上面的完整安装包。GitHub 自动生成的 Source code 压缩包供开发者查阅。
 

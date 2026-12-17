@@ -3,7 +3,7 @@
   "name": "ReadAfar",
   "short_name": "ReadAfar",
   "description": "按日期、外刊、主题和英文词数筛选文章。可选纯英文、逐句辅助或中英对照，支持点击查词、文章与词句分组收藏、备份恢复、Word 导出和新版提醒。六种主题配色，支持日夜切换。",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "icons": {
     "16": "assets/icon16.png",
     "32": "assets/icon32.png",
