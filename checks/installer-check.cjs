@@ -12,7 +12,7 @@ const digest=b=>createHash('sha256').update(b).digest('hex');
 const index='update-files.json';
 const names=[...Object.keys(JSON.parse(fs.readFileSync(path.join(src,index))).files),index];
 const read=(root,name)=>fs.readFileSync(path.join(root,name));
-const checksum=root=>Object.fromEntries(names.map(n=>[n,digest(read(root,n))]));
+const checksum=root=>Object.fromEntries(names.map(n=>[n,fs.existsSync(path.join(root,n))?digest(read(root,n)):null]));
 const sample={
  'folio.favorites':JSON.stringify([{url:'https://www.bbc.com/news/sample',source:'bbc',day:'2026-12-14',title:'Sample'}]),
  'readafar.words':JSON.stringify({items:[{text:'learn',gloss:'学习',group:'one'}],groups:[{id:'one',name:'本周'}]}),
@@ -22,24 +22,48 @@ const sample={
 async function run() {
   const py=process.env.PYTHON || 'python';
   execFileSync(py,['-B','checks/build.py'],{cwd:src});
-  for (const target of [live,other]) {
+  // Optional arguments exercise the actual transition from an archived ZIP
+  // to the freshly built ZIP, including new files absent from the old release.
+  const [from,to]=process.argv.slice(2);
+  assert.equal(!!from,!!to,'supply both the previous and current ReadAfar ZIPs');
+  if (from) {
+    const {unpackZip,inventory,parse}=await import('../lib/update-package.mjs');
+    const old=await unpackZip(fs.readFileSync(from));
+    const previous=parse(old.get('manifest.json'));
+    const files=inventory(old.get(index),previous.version);
+    assert.equal(old.size,Object.keys(files).length+1);
+    for(const [name,data] of old) {
+      assert.ok(names.includes(name));
+      if(name!==index)assert.equal(digest(data),files[name]);
+      fs.mkdirSync(path.dirname(path.join(live,name)),{recursive:true});
+      fs.writeFileSync(path.join(live,name),data);
+    }
+  }
+  for (const target of from?[other]:[live,other]) {
     for (const name of names) {
       fs.mkdirSync(path.dirname(path.join(target,name)),{recursive:true});
       fs.copyFileSync(path.join(src,name),path.join(target,name));
     }
   }
   const m=JSON.parse(read(live,'manifest.json')),before=checksum(live);
-  const next=m.version.split('.').map(Number);next[next.length-1]++;
-  const version=next.join('.');
-  fs.writeFileSync(path.join(other,'manifest.json'),JSON.stringify({...m,version},null,2));
-  fs.appendFileSync(path.join(other,'style.css'),'\n/* update test */\n');
-  fs.appendFileSync(path.join(other,'lib/text.mjs'),'\n// update test\n');
-  fs.appendFileSync(path.join(other,'open.js'),'\n// update test\n');
-  fs.appendFileSync(path.join(other,'安装与使用.html'),'\n<!-- update test -->\n');
-  fs.mkdirSync(path.join(other,'checks'));
-  fs.copyFileSync(path.join(src,'checks/build.py'),path.join(other,'checks/build.py'));
-  execFileSync(py,['-B','checks/build.py','--index','--out',temp],{cwd:other});
-  const file='ReadAfar-v'+version+'.zip',zip=read(temp,file);
+  if (!from) {
+    const next=m.version.split('.').map(Number);next[next.length-1]++;
+    fs.writeFileSync(path.join(other,'manifest.json'),JSON.stringify({...m,version:next.join('.')},null,2));
+    fs.appendFileSync(path.join(other,'style.css'),'\n/* update test */\n');
+    fs.appendFileSync(path.join(other,'lib/text.mjs'),'\n// update test\n');
+    fs.appendFileSync(path.join(other,'open.js'),'\n// update test\n');
+    fs.appendFileSync(path.join(other,'安装与使用.html'),'\n<!-- update test -->\n');
+    fs.mkdirSync(path.join(other,'checks'));
+    fs.copyFileSync(path.join(src,'checks/build.py'),path.join(other,'checks/build.py'));
+    execFileSync(py,['-B','checks/build.py','--index','--out',temp],{cwd:other});
+  }
+  const version=JSON.parse(read(other,'manifest.json')).version;
+  const file='ReadAfar-v'+version+'.zip',zip=to?fs.readFileSync(to):read(temp,file);
+  if (to) {
+    const {verifyPackage}=await import('../lib/update-package.mjs');
+    const packaged=await verifyPackage(zip,{hash:digest(zip),size:zip.length},version,m);
+    for(const name of names)assert.equal(digest(packaged.get(name)),digest(read(other,name)),name);
+  }
   const asset={state:'uploaded',size:zip.length,id:2468,digest:'sha256:'+digest(zip),name:file,
     browser_download_url:'https://github.com/YiChen00/ReadAfar/releases/download/v'+version+'/'+file};
   const release={tag_name:'v'+version,draft:false,prerelease:false,body:'Local fixture',assets:[asset]};
@@ -77,9 +101,9 @@ async function run() {
       assert.ok(names.includes(name)||probe);
       const target=path.resolve(live,name);
       assert.ok(target.startsWith(live+path.sep));
-      if(base64===null){assert.ok(probe);fs.unlinkSync(target);return;}
+      if(base64===null){assert.ok(probe||before[name]===null);fs.unlinkSync(target);return;}
       const data=Buffer.from(base64,'base64');
-      if (!probe) assert.ok([digest(read(src,name)),digest(read(other,name))].includes(digest(data)));
+      if (!probe) assert.ok([before[name],digest(read(other,name))].includes(digest(data)));
       fs.writeFileSync(target,data);
     });
     await p.evaluate(async ({names,reset})=>{
@@ -123,10 +147,11 @@ async function run() {
       };
       const remove=FileSystemDirectoryHandle.prototype.removeEntry;
       FileSystemDirectoryHandle.prototype.removeEntry=async function(name,...rest){
+        const parts=await root.resolve(this);
         await remove.call(this,name,...rest);
-        if(!window.badFolder)await window.mirror(name,null);
+        if(!window.badFolder)await window.mirror([...parts,name].join('/'),null);
       };
-    },{names,reset});
+    },{names:names.filter(n=>before[n]!==null),reset});
     }
     await attachFolder(true);
     await cli('#update-badge');await cli('#start-update');await cli('#auto-install');

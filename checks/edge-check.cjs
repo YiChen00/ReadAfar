@@ -43,7 +43,7 @@ const run=async()=>{
      if (offline) return route.abort();
      if (url.hostname==='api.github.com' && routePath==='/repos/YiChen00/ReadAfar/releases/latest') {
        return route.fulfill({headers:{'access-control-allow-origin':'*'},json:{
-         tag_name:'v1.2.1',draft:false,prerelease:false,assets:[],body:''
+         tag_name:'v1.2.2',draft:false,prerelease:false,assets:[],body:''
        }});
      }
      if (routePath.startsWith('/sitemap/')) {
@@ -54,6 +54,12 @@ const run=async()=>{
      }
      if (routePath.startsWith('/wp-json/') && !url.searchParams.get('before').startsWith('2026-12-15')) {
        stop('index');return route.fulfill({json:[]});
+     }
+     const secondary=extras.find(j=>j.fallback?.url===req.url());
+     if (secondary) {
+       stop('index');
+       if (secondary.fallback.type==='feed') return send('<rss version="2.0"><channel></channel></rss>');
+       return send('<article><h3><a href="/2026/12/previous">An older report on teaching</a></h3><time datetime="2026-12-02"></time></article>');
      }
      const job=extras.find(j=>j.url===req.url());
      if (job) {
@@ -175,12 +181,12 @@ const run=async()=>{
    await ready();
    const manifest=await p.evaluate(()=>chrome.runtime.getManifest());
    assert.deepEqual([manifest.name,manifest.short_name,manifest.action.default_title,manifest.version],
-     ['ReadAfar','ReadAfar','ReadAfar','1.2.1']);
+     ['ReadAfar','ReadAfar','ReadAfar','1.2.2']);
    assert.equal(await p.title(),'ReadAfar');
    assert.equal(await loc('.brand').innerText(),'ReadAfar');
    assert.equal(await loc('.footer>span').first().innerText(),'ReadAfar');
    assert.equal(await loc('.brand em').evaluate(el=>getComputedStyle(el).fontStyle),'italic');
-   console.log('PASS ReadAfar 1.2.1 installed, including tab title, wordmark, and toolbar name');
+   console.log('PASS ReadAfar 1.2.2 installed, including tab title, wordmark, and toolbar name');
    await checkPalette('editorial');
    await snap('home');assert.ok((await contrast())>7);
    const supportButton='#settings + #support-toggle';
@@ -524,7 +530,7 @@ const run=async()=>{
    failOne=false;offline=true;await click('#refresh');await ready();await snap('offline');assert.ok(await loc('#empty').isVisible());
    offline=false;await click('#recover');await ready();
    console.log('PASS offline word lookup, EN/ZH, visibility, import, narrow screen, partial errors & reconnect');
-   assert.equal(requests.filter(x=>x.type==='unexpected'||x.type==='memory'||x.type==='azure').length,0);
+   assert.deepEqual(requests.filter(x=>x.type==='unexpected'||x.type==='memory'||x.type==='azure'),[]);
    // Simulate an explicit permission grant in this isolated extension context only.
    await p.evaluate(()=>{chrome.permissions.request=async args=>args.origins.length===1;});
    await click('#settings');await click('[value=memory]');await click('#apply');

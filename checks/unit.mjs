@@ -184,9 +184,9 @@ test('toolbar uses icon-only actions and one native radio group for three readin
  assert.doesNotMatch(markup,/id="toggle"/);
 });
 
-test('ReadAfar 1.2.1 identity and Word fallback for self-supplied English',async()=>{
+test('ReadAfar 1.2.2 identity and Word fallback for self-supplied English',async()=>{
  assert.deepEqual([json.name,json.short_name,json.action.default_title,json.version],
-   ['ReadAfar','ReadAfar','ReadAfar','1.2.1']);
+   ['ReadAfar','ReadAfar','ReadAfar','1.2.2']);
  const markup=read(base+'index.html');
  assert.match(markup,/<title>ReadAfar<\/title>/);
  assert.match(markup,/拾一页文字，见一方世界/);
